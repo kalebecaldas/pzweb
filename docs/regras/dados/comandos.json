@@ -1,0 +1,127 @@
+[
+ {
+  "tecla": "W A S D",
+  "faz": "andar, em relação à câmera",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "Shift",
+  "faz": "troca o ritmo: andar, trotar, correr",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "Ctrl",
+  "faz": "agachar e levantar; com Shift, agachado mais rápido",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "Espaço",
+  "faz": "pular cerca ou muro; segurando na corrida, tropeça e não cai",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "Mouse",
+  "faz": "o corpo olha e mira para o cursor",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "Clique esquerdo",
+  "faz": "sacar, levantar a arma e atirar",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "Clique direito",
+  "faz": "menu de ações do item ou objeto, mesmo de longe, sem arma na mão",
+  "estado": "aprovado, entrando no jogo"
+ },
+ {
+  "tecla": "Botão do meio, arrastar",
+  "faz": "gira a câmera (0,28 grau por pixel)",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "Setas esquerda e direita",
+  "faz": "giram a câmera (130 graus/s)",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "Z",
+  "faz": "gira a câmera 90 graus",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "Rodinha",
+  "faz": "zoom",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "E",
+  "faz": "ação rápida: pegar, abrir e fechar porta, vestir mochila; várias vezes solta do agarrão; chuta quem pegou o pé",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "Segurar E (0,35 s)",
+  "faz": "puxa a mochila para o lado; cada E joga um item dentro; segurar de novo devolve",
+  "estado": "aprovado, entrando no jogo"
+ },
+ {
+  "tecla": "Q",
+  "faz": "guarda o que está na mão",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "G",
+  "faz": "larga o que está na mão",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "B",
+  "faz": "tira a mochila",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "V",
+  "faz": "veste o coldre",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "Tab",
+  "faz": "inventário",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "1 / 2 / 3",
+  "faz": "pistola / rifle / troca o rifle da frente com o das costas",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "R",
+  "faz": "recarrega trocando o carregador",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "T",
+  "faz": "confere o carregador",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "X",
+  "faz": "pistola com uma ou duas mãos",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "M",
+  "faz": "mapa",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "F9 / F10",
+  "faz": "mapa de calor dos zumbis / painel de desenvolvimento",
+  "estado": "no jogo"
+ },
+ {
+  "tecla": "Enter",
+  "faz": "recomeça depois de morrer",
+  "estado": "no jogo"
+ }
+]

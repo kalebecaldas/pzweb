@@ -7,7 +7,7 @@ PODE = re.compile(r'(?:src/(?!teste_)[A-Za-z0-9_]+\.(?:js|css)|recursos/[A-Za-z0
 
 def ip_da_casa():
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    try: s.connect(('192.168.0.1', 9)); ip = s.getsockname()[0]  # não envia nada: só pergunta ao Windows por qual placa sairia
+    try: s.connect(('192.0.2.1', 9)); ip = s.getsockname()[0]  # não envia nada: só pergunta ao Windows por qual placa sairia
     except OSError: ip = ''
     finally: s.close()
     return ip if ip.startswith('192.168.') else None

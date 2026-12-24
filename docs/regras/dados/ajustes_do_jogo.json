@@ -1,0 +1,4042 @@
+{
+ "nota": "Valores de partida lidos do código do jogo na Unreal em 23/12/2026. Distâncias em cm, tempo em segundos, ângulos em graus, velocidades em cm/s. O nome é o da variável original. Um arquivo de dados da Unreal pode ter sobrescrito alguns. As linhas com vários números são pares ou eixos: leia \"explica\".",
+ "sistemas": {
+  "InvGestureComponent": [
+   {
+    "nome": "bCut",
+    "valor": false,
+    "grupo": "",
+    "explica": "Parou no meio (queda, corrida): sem o gesto de saída."
+   },
+   {
+    "nome": "Rate",
+    "valor": 1.0,
+    "grupo": "",
+    "explica": ""
+   },
+   {
+    "nome": "bPassRoll",
+    "valor": false,
+    "grupo": "Bandagem",
+    "explica": "Na perna o rolo passa para a outra mão na primeira metade de cada volta."
+   },
+   {
+    "nome": "PocketHitTime",
+    "valor": 0.5,
+    "grupo": "Bolso",
+    "explica": "Quando a mão está dentro do bolso (s do clipe): é aí que o item aparece ou some."
+   },
+   {
+    "nome": "BoxRestTime",
+    "valor": 0.5,
+    "grupo": "Carregador",
+    "explica": "A caixa encosta na barriga (s de Enter) e a bala fica visível na mão (s de Loop)."
+   },
+   {
+    "nome": "RoundShown",
+    "valor": [
+     0.167,
+     0.633
+    ],
+    "grupo": "Carregador",
+    "explica": ""
+   }
+  ],
+  "InventoryComponent": [
+   {
+    "nome": "Id",
+    "valor": 0.0,
+    "grupo": "Inventário",
+    "explica": "Um item em qualquer lugar: guardado (Id) ou no mundo e na mão (Actor)."
+   },
+   {
+    "nome": "Seconds",
+    "valor": 0.0,
+    "grupo": "Inventário",
+    "explica": "A ação em curso, só para o dono: a barra na tela conta sozinha a partir daqui."
+   },
+   {
+    "nome": "Reach",
+    "valor": 160.0,
+    "grupo": "Inventário",
+    "explica": "Alcance da mão para itens no chão ou na mesa (cm)."
+   },
+   {
+    "nome": "MaxSpeed",
+    "valor": 260.0,
+    "grupo": "Inventário",
+    "explica": "Mais rápido que isto interrompe a ação (cm/s). Andar pode; trotar e correr, não."
+   },
+   {
+    "nome": "PocketSlots",
+    "valor": 4.0,
+    "grupo": "Inventário",
+    "explica": "A mochila ainda está fechando, ou o item ainda troca de mão: o pedido espera."
+   }
+  ],
+  "ItemStorage": [
+   {
+    "nome": "LengthCm",
+    "valor": 10.0,
+    "grupo": "Inventário",
+    "explica": "Lado mais comprido (cm). Decide se entra na bolsa."
+   },
+   {
+    "nome": "bFitsPocket",
+    "valor": false,
+    "grupo": "Inventário",
+    "explica": ""
+   },
+   {
+    "nome": "HandleSeconds",
+    "valor": 0.8,
+    "grupo": "Inventário",
+    "explica": "Tempo de tirar ou guardar este item (s)."
+   },
+   {
+    "nome": "BagMaxKg",
+    "valor": 0.0,
+    "grupo": "Bolsa",
+    "explica": "Bolsa: quanto leva. Zero = não é bolsa."
+   },
+   {
+    "nome": "BagMaxLiters",
+    "valor": 0.0,
+    "grupo": "Bolsa",
+    "explica": ""
+   },
+   {
+    "nome": "BagMaxLengthCm",
+    "valor": 0.0,
+    "grupo": "Bolsa",
+    "explica": ""
+   },
+   {
+    "nome": "RoundsCapacity",
+    "valor": 0.0,
+    "grupo": "Munição",
+    "explica": "Carregador ou caixa: quantas balas cabem."
+   },
+   {
+    "nome": "GramsPerRound",
+    "valor": 0.0,
+    "grupo": "Munição",
+    "explica": "Peso de cada bala (g), somado ao peso do item vazio."
+   },
+   {
+    "nome": "SecondsPerRound",
+    "valor": 0.9,
+    "grupo": "Munição",
+    "explica": "Carregador: tempo de colocar cada bala (s)."
+   },
+   {
+    "nome": "TreatSeconds",
+    "valor": 0.0,
+    "grupo": "Curativo",
+    "explica": "Curativo: tempo de uso (s). Zero = não trata."
+   },
+   {
+    "nome": "Id",
+    "valor": 0.0,
+    "grupo": "Inventário",
+    "explica": "Dado pelo servidor; muda cada vez que o item é guardado."
+   },
+   {
+    "nome": "Rounds",
+    "valor": -1.0,
+    "grupo": "Inventário",
+    "explica": "Balas no carregador, na caixa ou na arma. -1 = cheio de fábrica."
+   }
+  ],
+  "ItemNetComponent": [
+   {
+    "nome": "Yaw",
+    "valor": 0.0,
+    "grupo": "",
+    "explica": "De onde o corpo faz o gesto, e virado para onde."
+   },
+   {
+    "nome": "Value",
+    "valor": 0.0,
+    "grupo": "",
+    "explica": "Mochila: diferença de altura do apoio (cm). Pegar correndo: começo do clipe (s)."
+   },
+   {
+    "nome": "Rate",
+    "valor": 1.0,
+    "grupo": "",
+    "explica": ""
+   },
+   {
+    "nome": "At",
+    "valor": 0.0,
+    "grupo": "",
+    "explica": "Hora do servidor: quem entra depois não repete gesto velho."
+   },
+   {
+    "nome": "bBusy",
+    "valor": false,
+    "grupo": "",
+    "explica": "Ainda no meio de um gesto: o que está acima vai mudar."
+   }
+  ],
+  "NetGameMode": [
+   {
+    "nome": "SpawnSpacing",
+    "valor": 150.0,
+    "grupo": "Rede",
+    "explica": "Distância entre os jogadores ao nascer no mesmo ponto (cm)."
+   }
+  ],
+  "NetStateComponent": [
+   {
+    "nome": "bOnBody",
+    "valor": false,
+    "grupo": "",
+    "explica": "Cursor em cima de um corpo: o tiro vai no ponto exato."
+   },
+   {
+    "nome": "bValid",
+    "valor": false,
+    "grupo": "",
+    "explica": "Falso com o cursor fora da tela ou o mapa aberto."
+   },
+   {
+    "nome": "AimSendRate",
+    "valor": 20.0,
+    "grupo": "Rede",
+    "explica": "Testes: mira fixa no dono, sem cursor."
+   },
+   {
+    "nome": "MaxAimDistance",
+    "valor": 15000.0,
+    "grupo": "Rede",
+    "explica": "O servidor corta a mira mais longe que isto do boneco (cm)."
+   },
+   {
+    "nome": "RemoteAimInterpSpeed",
+    "valor": 18.0,
+    "grupo": "Rede",
+    "explica": "Rapidez com que a mira dos outros chega ao ponto recebido."
+   },
+   {
+    "nome": "bRepFastCrouch",
+    "valor": false,
+    "grupo": "Rede",
+    "explica": ""
+   },
+   {
+    "nome": "bRepRaised",
+    "valor": false,
+    "grupo": "Rede",
+    "explica": ""
+   }
+  ],
+  "AnimInstance": [
+   {
+    "nome": "TorsoLookAlpha",
+    "valor": 0.0,
+    "grupo": "LookAt",
+    "explica": "0 = tronco segue a animação; 1 = tronco gira para a mira."
+   },
+   {
+    "nome": "TorsoLookAlphaLower",
+    "valor": 0.0,
+    "grupo": "LookAt",
+    "explica": "Parte da torção feita pelos ossos de baixo da coluna (spine_01 e spine_02)."
+   },
+   {
+    "nome": "TorsoLookAlphaMid",
+    "valor": 0.0,
+    "grupo": "LookAt",
+    "explica": ""
+   },
+   {
+    "nome": "RootRotationMaxError",
+    "valor": -1.0,
+    "grupo": "LookAt",
+    "explica": "Quanto o quadril/pés podem ficar atrás da cápsula no giro (graus; -1 = sem limite, como no sample). Com arma na mão fica curto, para as pernas girarem junto com o tronco mesmo com o cursor rodando rápido."
+   },
+   {
+    "nome": "CombatRootRotationMaxError",
+    "valor": 10.0,
+    "grupo": "LookAt",
+    "explica": ""
+   },
+   {
+    "nome": "SpinLegsAlpha",
+    "valor": 0.0,
+    "grupo": "LookAt",
+    "explica": "0 = pernas do sample; 1 = pernas na base parada (giro rápido mirando)."
+   },
+   {
+    "nome": "SpinFeetAlpha",
+    "valor": 0.0,
+    "grupo": "LookAt",
+    "explica": "0 = pés da animação; 1 = pés dos passos de giro."
+   },
+   {
+    "nome": "SpinStepThreshold",
+    "valor": 9.0,
+    "grupo": "LookAt",
+    "explica": "Distância (cm) que o pé pode ficar fora do lugar antes de dar um passo."
+   },
+   {
+    "nome": "SpinStepHeight",
+    "valor": 7.0,
+    "grupo": "LookAt",
+    "explica": "Altura (cm) que o pé sobe no passo de giro."
+   },
+   {
+    "nome": "SpinLegsStartRate",
+    "valor": 120.0,
+    "grupo": "LookAt",
+    "explica": "A partir de quantos graus/s de giro as pernas vão para a base parada."
+   },
+   {
+    "nome": "SpinLegsFullRate",
+    "valor": 240.0,
+    "grupo": "LookAt",
+    "explica": ""
+   },
+   {
+    "nome": "DefaultLookDistance",
+    "valor": 300.0,
+    "grupo": "LookAt",
+    "explica": "Distância à frente do rosto usada quando não há cursor."
+   },
+   {
+    "nome": "CombatAlpha",
+    "valor": 0.0,
+    "grupo": "Combat",
+    "explica": "0 = pernas do sample (motion matching); 1 = andar de combate (Blend Space com arma)."
+   },
+   {
+    "nome": "CombatDirection",
+    "valor": 0.0,
+    "grupo": "Combat",
+    "explica": "Direção do movimento em relação ao corpo (-180 a 180, direita positiva)."
+   },
+   {
+    "nome": "CombatSpeed",
+    "valor": 0.0,
+    "grupo": "Combat",
+    "explica": "Velocidade no chão (cm/s)."
+   },
+   {
+    "nome": "AimCorrectionYaw",
+    "valor": 0.0,
+    "grupo": "Combat",
+    "explica": "Correção atual do tronco para o cano bater no cursor (graus)."
+   },
+   {
+    "nome": "bCombatPistol",
+    "valor": false,
+    "grupo": "Combat",
+    "explica": "Arma na mão é pistola (senão rifle)."
+   },
+   {
+    "nome": "CombatBlendSpeed",
+    "valor": 7.0,
+    "grupo": "Combat",
+    "explica": "Tempo da troca entre o andar normal e o de combate (s)."
+   }
+  ],
+  "Building": [
+   {
+    "nome": "bHasInterior",
+    "valor": true,
+    "grupo": "Building",
+    "explica": "Prédio com oclusão estilo Project Zomboid. - Jogador atrás do prédio (do ponto de vista da câmera): paredes e telhado ficam quase invisíveis. - Jogador dentro (caixa Interior): telhado e andar de cima somem, e as paredes entre ele e a câmera são cortadas baixo, com a borda do corte à vista. O corte é no material (M_*_Corte), então a malha e a colisão não mudam. Portas e batentes ficam inteiros. Paredes e telhado são StaticMeshActors comuns do mapa, listados em Walls e Roofs. Sem interior (bHasInterior = false) serve para muro alto solto."
+   },
+   {
+    "nome": "FloorHeight",
+    "valor": 300.0,
+    "grupo": "Building",
+    "explica": "Altura de um andar (piso a piso). Cada peça pertence ao andar onde começa (base da caixa Interior = andar 0)."
+   },
+   {
+    "nome": "BehindOpacity",
+    "valor": 0.15,
+    "grupo": "Building",
+    "explica": "Opacidade das paredes e do telhado quando o jogador está atrás do prédio."
+   },
+   {
+    "nome": "CutawayOpacity",
+    "valor": 0.08,
+    "grupo": "Building",
+    "explica": "Opacidade das paredes da frente quando o jogador está dentro."
+   }
+  ],
+  "Door": [
+   {
+    "nome": "bOpening",
+    "valor": false,
+    "grupo": "",
+    "explica": ""
+   },
+   {
+    "nome": "MaxHealth",
+    "valor": 60.0,
+    "grupo": "Door",
+    "explica": "Vida inicial. Porta interna ~6 golpes de um zumbi; a da rua mais."
+   },
+   {
+    "nome": "BashDamage",
+    "valor": 10.0,
+    "grupo": "Door",
+    "explica": "Dano de um golpe de zumbi e intervalo entre golpes de cada zumbi encostado."
+   },
+   {
+    "nome": "BashInterval",
+    "valor": 1.4,
+    "grupo": "Door",
+    "explica": ""
+   },
+   {
+    "nome": "SwingSide",
+    "valor": 1.0,
+    "grupo": "Door",
+    "explica": "Lado único para onde abre: +1 = X da porta, -1 = o outro."
+   },
+   {
+    "nome": "OpenAngle",
+    "valor": 95.0,
+    "grupo": "Door",
+    "explica": ""
+   },
+   {
+    "nome": "SwingSpeed",
+    "valor": 200.0,
+    "grupo": "Door",
+    "explica": "Giro da folha (graus/s) e arranque (graus/s por segundo)."
+   },
+   {
+    "nome": "SwingAccel",
+    "valor": 500.0,
+    "grupo": "Door",
+    "explica": ""
+   },
+   {
+    "nome": "HasteAccel",
+    "valor": 2.5,
+    "grupo": "Door",
+    "explica": "Quem abre andando: o arranque e o giro são multiplicados por isto, para a folha sair da frente dele."
+   },
+   {
+    "nome": "HasteSpeed",
+    "valor": 1.4,
+    "grupo": "Door",
+    "explica": ""
+   },
+   {
+    "nome": "HandTime",
+    "valor": 0.28,
+    "grupo": "Door",
+    "explica": "Tempo da mão chegar à maçaneta antes de a folha andar (s)."
+   },
+   {
+    "nome": "WaitTime",
+    "valor": 3.0,
+    "grupo": "Door",
+    "explica": "Alguém no caminho: quanto tempo a folha espera encostada antes de desistir (s)."
+   },
+   {
+    "nome": "PushSpeed",
+    "valor": 170.0,
+    "grupo": "Door",
+    "explica": "Folha empurrada pelo corpo: velocidade máxima da ponta (cm/s)."
+   },
+   {
+    "nome": "BashNoiseRadius",
+    "valor": 1500.0,
+    "grupo": "Door",
+    "explica": "Raio em cm do barulho ao bater (chama mais zumbis), 0 = sem barulho."
+   },
+   {
+    "nome": "bOpen",
+    "valor": false,
+    "grupo": "Door",
+    "explica": "Caixa dos dois lados do vão: quem está aqui pode usar a porta e o zumbi aqui bate."
+   },
+   {
+    "nome": "bBroken",
+    "valor": false,
+    "grupo": "Door",
+    "explica": ""
+   },
+   {
+    "nome": "Health",
+    "valor": 60.0,
+    "grupo": "Door",
+    "explica": "Quem usou por último: cada tela mostra o gesto dessa pessoa."
+   }
+  ],
+  "LoadoutComponent": [
+   {
+    "nome": "AutoLowerSeconds",
+    "valor": 5.0,
+    "grupo": "Weapons",
+    "explica": "Segundos empunhado sem atirar nem mirar até o rifle voltar a ficar pendurado."
+   },
+   {
+    "nome": "ShootingSkill",
+    "valor": 100.0,
+    "grupo": "Shooting",
+    "explica": "Habilidade de tiro do personagem, de 0 a 100."
+   },
+   {
+    "nome": "bHasHolster",
+    "valor": true,
+    "grupo": "Loadout",
+    "explica": "O personagem tem coldre e bandoleira? Sem eles a arma não tem onde ficar."
+   },
+   {
+    "nome": "bHasSling",
+    "valor": true,
+    "grupo": "Loadout",
+    "explica": ""
+   }
+  ],
+  "PlayerController": [
+   {
+    "nome": "UnarmedHeadFreeAngle",
+    "valor": 25.0,
+    "grupo": "Combat",
+    "explica": "Sem arma: até aqui só a cabeça vira (graus)."
+   },
+   {
+    "nome": "UnarmedTurnRate",
+    "valor": 200.0,
+    "grupo": "Combat",
+    "explica": "Sem arma: velocidade da virada do corpo em passos (graus/s)."
+   },
+   {
+    "nome": "ArmedTorsoTwistLimit",
+    "valor": 0.0,
+    "grupo": "Combat",
+    "explica": "Quanto o tronco pode girar sobre as pernas, com e sem arma (graus)."
+   },
+   {
+    "nome": "ArmedStandTwistLimit",
+    "valor": 45.0,
+    "grupo": "Combat",
+    "explica": "Parado com arma: quanto o tronco gira para a mira antes do corpo virar (graus)."
+   },
+   {
+    "nome": "UnarmedTorsoTwistLimit",
+    "valor": 45.0,
+    "grupo": "Combat",
+    "explica": ""
+   },
+   {
+    "nome": "CombatTurnRate",
+    "valor": 450.0,
+    "grupo": "Combat",
+    "explica": "Mirando/armado: limite seguro do giro do corpo (graus/s). Acima de ~450 as animações de virar do sample não acompanham e as pernas se juntam. Cada arma tem a sua velocidade (APZWeapon::TurnRate), sempre abaixo disto."
+   },
+   {
+    "nome": "CombatFacingTime",
+    "valor": 0.06,
+    "grupo": "Combat",
+    "explica": "Mirando: tempo de suavização da virada do corpo no modo de andar (s)."
+   },
+   {
+    "nome": "BodyTurnRate",
+    "valor": 220.0,
+    "grupo": "Combat",
+    "explica": "Velocidade máxima com que o corpo todo vira atrás da mira (graus/s)."
+   },
+   {
+    "nome": "TestZombieCount",
+    "valor": 4.0,
+    "grupo": "Test",
+    "explica": "Zumbis de teste criados ao começar."
+   },
+   {
+    "nome": "CameraYaw",
+    "valor": 45.0,
+    "grupo": "Camera",
+    "explica": "Ângulo da câmera em volta do personagem (graus)."
+   },
+   {
+    "nome": "CameraPitch",
+    "valor": -50.0,
+    "grupo": "Camera",
+    "explica": "Inclinação da câmera (graus, negativo olha para baixo)."
+   },
+   {
+    "nome": "CameraDistance",
+    "valor": 1300.0,
+    "grupo": "Camera",
+    "explica": ""
+   },
+   {
+    "nome": "MinCameraDistance",
+    "valor": 160.0,
+    "grupo": "Camera",
+    "explica": ""
+   },
+   {
+    "nome": "CloseCameraPitch",
+    "valor": -18.0,
+    "grupo": "Camera",
+    "explica": "Inclinação quando a câmera está no zoom máximo (perto do boneco)."
+   },
+   {
+    "nome": "MaxCameraDistance",
+    "valor": 2600.0,
+    "grupo": "Camera",
+    "explica": ""
+   },
+   {
+    "nome": "CameraFOV",
+    "valor": 50.0,
+    "grupo": "Camera",
+    "explica": ""
+   },
+   {
+    "nome": "FastCrouchSpeed",
+    "valor": 260.0,
+    "grupo": "Movement",
+    "explica": "Velocidade do agachado rápido (Shift segurado)."
+   },
+   {
+    "nome": "FastCrouchAnimRate",
+    "valor": 1.4,
+    "grupo": "Movement",
+    "explica": "Quanto a animação acelera no agachado rápido."
+   },
+   {
+    "nome": "HeadHeightOffset",
+    "valor": 70.0,
+    "grupo": "Camera",
+    "explica": "Altura da cabeça acima do centro da cápsula."
+   },
+   {
+    "nome": "StrugglePresses",
+    "valor": 0.0,
+    "grupo": "Camera",
+    "explica": ""
+   },
+   {
+    "nome": "StruggleNeeded",
+    "valor": 4.0,
+    "grupo": "Camera",
+    "explica": ""
+   },
+   {
+    "nome": "BiteCount",
+    "valor": 0.0,
+    "grupo": "Camera",
+    "explica": ""
+   },
+   {
+    "nome": "ScratchCount",
+    "valor": 0.0,
+    "grupo": "Camera",
+    "explica": ""
+   }
+  ],
+  "Population": [
+   {
+    "nome": "Half",
+    "valor": 5.0,
+    "grupo": "População",
+    "explica": ""
+   },
+   {
+    "nome": "Inside",
+    "valor": 0.0,
+    "grupo": "População",
+    "explica": ""
+   },
+   {
+    "nome": "Outside",
+    "valor": 0.0,
+    "grupo": "População",
+    "explica": ""
+   },
+   {
+    "nome": "Want",
+    "valor": 0.0,
+    "grupo": "População",
+    "explica": ""
+   },
+   {
+    "nome": "Scale",
+    "valor": 1.0,
+    "grupo": "População",
+    "explica": "Multiplica a cidade inteira."
+   },
+   {
+    "nome": "Seed",
+    "valor": 28071993.0,
+    "grupo": "População",
+    "explica": ""
+   },
+   {
+    "nome": "DayMinutes",
+    "valor": 60.0,
+    "grupo": "População",
+    "explica": "Um dia de jogo dura isto (minutos de verdade)."
+   },
+   {
+    "nome": "LonerShare",
+    "valor": 0.35,
+    "grupo": "População|Grupos",
+    "explica": ""
+   },
+   {
+    "nome": "GroupMin",
+    "valor": 4.0,
+    "grupo": "População|Grupos",
+    "explica": ""
+   },
+   {
+    "nome": "GroupMax",
+    "valor": 20.0,
+    "grupo": "População|Grupos",
+    "explica": ""
+   },
+   {
+    "nome": "MigrateEveryHours",
+    "valor": 12.0,
+    "grupo": "População|Grupos",
+    "explica": ""
+   },
+   {
+    "nome": "MigrateShare",
+    "valor": 0.12,
+    "grupo": "População|Grupos",
+    "explica": ""
+   },
+   {
+    "nome": "RouteMin",
+    "valor": 20.0,
+    "grupo": "População|Hordas",
+    "explica": ""
+   },
+   {
+    "nome": "RouteMax",
+    "valor": 60.0,
+    "grupo": "População|Hordas",
+    "explica": ""
+   },
+   {
+    "nome": "NoiseHours",
+    "valor": 6.0,
+    "grupo": "População|Hordas",
+    "explica": ""
+   },
+   {
+    "nome": "GrowthDays",
+    "valor": 28.0,
+    "grupo": "População|Chegada",
+    "explica": "Chegada a pé pela borda: neste dia a cidade teria Growth vezes o começo, se ninguém matasse."
+   },
+   {
+    "nome": "Growth",
+    "valor": 1.5,
+    "grupo": "População|Chegada",
+    "explica": ""
+   }
+  ],
+  "ViewSettings": [
+   {
+    "nome": "DragDegrees",
+    "valor": 0.28,
+    "grupo": "Camera",
+    "explica": "Botão do meio segurado: graus por ponto de tela arrastado (numa tela de 1080 de altura)."
+   },
+   {
+    "nome": "KeyDegrees",
+    "valor": 130.0,
+    "grupo": "Camera",
+    "explica": "Setas esquerda e direita seguradas (graus por segundo)."
+   },
+   {
+    "nome": "TapDegrees",
+    "valor": 90.0,
+    "grupo": "Camera",
+    "explica": "Cada toque no Z (graus)."
+   },
+   {
+    "nome": "TurnSmooth",
+    "valor": 12.0,
+    "grupo": "Camera",
+    "explica": "Quanto maior, mais seca a parada do giro."
+   },
+   {
+    "nome": "CutHeight",
+    "valor": 35.0,
+    "grupo": "Corte",
+    "explica": "Parede entre a câmera e o cômodo: altura que sobra (cm)."
+   },
+   {
+    "nome": "WindowCutHeight",
+    "valor": 16.0,
+    "grupo": "Corte",
+    "explica": "Embaixo de janela sobra menos, para se ver onde ela está."
+   },
+   {
+    "nome": "CutSeconds",
+    "valor": 0.2,
+    "grupo": "Corte",
+    "explica": "Segundos para a parede descer ou subir."
+   },
+   {
+    "nome": "UnseenBrightness",
+    "valor": 0.3,
+    "grupo": "Visao",
+    "explica": "Brilho do que o boneco não vê dentro de casa (1 = não escurece)."
+   },
+   {
+    "nome": "SightFade",
+    "valor": 8.0,
+    "grupo": "Visao",
+    "explica": "Quanto maior, mais rápido clareia e escurece."
+   }
+  ],
+  "Weapon": [
+   {
+    "nome": "AimSnapDegrees",
+    "valor": 6.0,
+    "grupo": "Weapon",
+    "explica": "Tolerância (graus) para considerar que o cano aponta para o cursor."
+   },
+   {
+    "nome": "WeightKg",
+    "valor": 1.0,
+    "grupo": "Weapon",
+    "explica": "Peso em kg, com o carregador cheio."
+   },
+   {
+    "nome": "bAutomatic",
+    "valor": false,
+    "grupo": "Weapon",
+    "explica": ""
+   },
+   {
+    "nome": "RoundsPerMinute",
+    "valor": 300.0,
+    "grupo": "Weapon",
+    "explica": "Disparos por minuto."
+   },
+   {
+    "nome": "MagazineSize",
+    "valor": 15.0,
+    "grupo": "Weapon",
+    "explica": ""
+   },
+   {
+    "nome": "AmmoInMag",
+    "valor": 15.0,
+    "grupo": "Weapon",
+    "explica": ""
+   },
+   {
+    "nome": "HitImpulse",
+    "valor": 30000.0,
+    "grupo": "Weapon",
+    "explica": "Força aplicada ao que o tiro acerta (objetos com física)."
+   },
+   {
+    "nome": "SpreadMultiplier",
+    "valor": 1.0,
+    "grupo": "Weapon",
+    "explica": "Multiplica a imprecisão que vem da habilidade do atirador."
+   },
+   {
+    "nome": "BloomPerShot",
+    "valor": 1.0,
+    "grupo": "Weapon",
+    "explica": "Quanto cada disparo abre a mira (graus), antes de voltar."
+   },
+   {
+    "nome": "DismemberPower",
+    "valor": 0.15,
+    "grupo": "Weapon",
+    "explica": "Chance (0 a 1) de um tiro arrancar o membro que acertou."
+   },
+   {
+    "nome": "Range",
+    "valor": 6000.0,
+    "grupo": "Weapon",
+    "explica": ""
+   },
+   {
+    "nome": "TurnRate",
+    "valor": 300.0,
+    "grupo": "Weapon",
+    "explica": "Velocidade máxima de giro do corpo mirando com esta arma (graus/s). Arma mais pesada gira mais devagar. O controle nunca passa do limite seguro das animações (CombatTurnRate)."
+   },
+   {
+    "nome": "DrawRate",
+    "valor": 1.3,
+    "grupo": "Weapon",
+    "explica": "Velocidade da animação de sacar."
+   },
+   {
+    "nome": "DrawGrabFraction",
+    "valor": 0.4,
+    "grupo": "Weapon",
+    "explica": "Em que fração do saque a arma sai do coldre e vai pra mão."
+   }
+  ],
+  "Zombie": [
+   {
+    "nome": "bCanBite",
+    "valor": true,
+    "grupo": "Zombie",
+    "explica": "Sem mandíbula o zumbi não consegue morder."
+   },
+   {
+    "nome": "GrabStrength",
+    "valor": 1.0,
+    "grupo": "Zombie",
+    "explica": "Força para agarrar o jogador: 1 com os dois braços, 0 sem braços."
+   },
+   {
+    "nome": "MobilityFactor",
+    "valor": 1.0,
+    "grupo": "Zombie",
+    "explica": "1 = anda normal; cai com pés e pernas perdidos."
+   },
+   {
+    "nome": "ShambleSpeed",
+    "valor": 75.0,
+    "grupo": "Zombie",
+    "explica": ""
+   },
+   {
+    "nome": "NoticeDistance",
+    "valor": 2200.0,
+    "grupo": "Zombie",
+    "explica": ""
+   },
+   {
+    "nome": "bWalksToPlayer",
+    "valor": true,
+    "grupo": "Zombie",
+    "explica": "Se false, o zumbi fica parado (bom para treinar mira)."
+   },
+   {
+    "nome": "SightDistance",
+    "valor": 1500.0,
+    "grupo": "Zombie",
+    "explica": "Até onde enxerga o jogador (cm) e a metade do ângulo de visão."
+   },
+   {
+    "nome": "SightHalfAngle",
+    "valor": 65.0,
+    "grupo": "Zombie",
+    "explica": ""
+   },
+   {
+    "nome": "SenseDistance",
+    "valor": 180.0,
+    "grupo": "Zombie",
+    "explica": "Perto assim ele percebe o jogador mesmo de costas (parede no meio esconde)."
+   },
+   {
+    "nome": "ChaseSpeedMultiplier",
+    "valor": 1.35,
+    "grupo": "Zombie",
+    "explica": "Quanto mais rápido anda quando vê o jogador."
+   },
+   {
+    "nome": "GrabRange",
+    "valor": 95.0,
+    "grupo": "Zombie",
+    "explica": ""
+   },
+   {
+    "nome": "BiteTime",
+    "valor": 1.8,
+    "grupo": "Zombie",
+    "explica": "Tempo agarrado até a mordida (s)."
+   },
+   {
+    "nome": "Seed",
+    "valor": 0.0,
+    "grupo": "Zombie",
+    "explica": "Vê o jogador? Confere de tempos em tempos, cada zumbi no seu momento."
+   }
+  ],
+  "ZombieAnimInstance": [
+   {
+    "nome": "CurrentBlendAlpha",
+    "valor": 1.0,
+    "grupo": "Zombie",
+    "explica": "Campos expostos para diagnóstico e validação em PIE."
+   }
+  ],
+  "ZombieAttackSettings": [
+   {
+    "nome": "ReachStartDistance",
+    "valor": 210.0,
+    "grupo": "Alcance",
+    "explica": "A esta distância (centro a centro, cm) os braços começam a subir."
+   },
+   {
+    "nome": "ReachStopDistance",
+    "valor": 260.0,
+    "grupo": "Alcance",
+    "explica": "Só abaixa os braços passando desta distância: evita sobe e desce na beirada."
+   },
+   {
+    "nome": "ReachHalfAngle",
+    "valor": 70.0,
+    "grupo": "Alcance",
+    "explica": "O player precisa estar à frente, dentro deste ângulo para cada lado."
+   },
+   {
+    "nome": "ReachBlendIn",
+    "valor": 0.55,
+    "grupo": "Alcance",
+    "explica": "Tempo para subir os braços (s). Cada zumbi varia um pouco, e um braço sai antes do outro."
+   },
+   {
+    "nome": "ReachBlendOut",
+    "valor": 0.4,
+    "grupo": "Alcance",
+    "explica": ""
+   },
+   {
+    "nome": "BodyLift",
+    "valor": 0.5,
+    "grupo": "Alcance",
+    "explica": "Quanto o tronco se ergue ao esticar os braços (0 fica como no andar, 1 fica de pé)."
+   },
+   {
+    "nome": "StopDistance",
+    "valor": 66.0,
+    "grupo": "Alcance",
+    "explica": "Chega até esta distância do player (cm, centro a centro)."
+   },
+   {
+    "nome": "HandRadius",
+    "valor": 9.0,
+    "grupo": "Agarrão",
+    "explica": "Volume da mão (cm). Encostou no corpo do player: segura."
+   },
+   {
+    "nome": "HoldSeconds",
+    "valor": 1.0,
+    "grupo": "Agarrão",
+    "explica": "Segurando, sem morder: tempo do player para se afastar ou empurrar (s)."
+   },
+   {
+    "nome": "HoldBreakDistance",
+    "valor": 115.0,
+    "grupo": "Agarrão",
+    "explica": "Afastou mais que isto (cm): escapou."
+   },
+   {
+    "nome": "RetrySeconds",
+    "valor": 1.2,
+    "grupo": "Agarrão",
+    "explica": "Espera depois de falhar, antes de segurar de novo (s)."
+   },
+   {
+    "nome": "bBiteAfterHold",
+    "valor": true,
+    "grupo": "Mordida",
+    "explica": "Depois de segurar, tenta a mordida."
+   },
+   {
+    "nome": "BiteIntervalSeconds",
+    "valor": 3.0,
+    "grupo": "Mordida",
+    "explica": "Entre uma investida e outra no mesmo player, venham de que zumbi vierem (s). Os outros continuam segurando."
+   },
+   {
+    "nome": "BiteLungeSeconds",
+    "valor": 0.6,
+    "grupo": "Mordida",
+    "explica": "Quanto dura a investida da boca (s)."
+   },
+   {
+    "nome": "BiteHitAt",
+    "valor": 0.6,
+    "grupo": "Mordida",
+    "explica": "Em que parte da investida a boca confere se pegou (0 a 1)."
+   },
+   {
+    "nome": "MouthRadius",
+    "valor": 11.0,
+    "grupo": "Mordida",
+    "explica": "Volume da boca (cm)."
+   },
+   {
+    "nome": "BiteHalfAngle",
+    "valor": 40.0,
+    "grupo": "Mordida",
+    "explica": "O player precisa estar à frente, dentro deste ângulo para cada lado."
+   },
+   {
+    "nome": "BiteLean",
+    "valor": 42.0,
+    "grupo": "Mordida",
+    "explica": "Quanto o tronco se joga para a frente na investida (graus)."
+   },
+   {
+    "nome": "BiteStep",
+    "valor": 34.0,
+    "grupo": "Mordida",
+    "explica": "Até quanto o corpo avança na investida (cm); para antes se o rosto encostar."
+   }
+  ],
+  "ZombieImpactComponent": [
+   {
+    "nome": "ChestAngle",
+    "valor": 45.0,
+    "grupo": "Clipes",
+    "explica": "Até este ângulo da frente dele a batida conta como no peito (graus)."
+   },
+   {
+    "nome": "LightBelow",
+    "valor": 0.4,
+    "grupo": "Clipes",
+    "explica": "Abaixo desta força (0 a 1) usa o clipe leve."
+   },
+   {
+    "nome": "SwayKick",
+    "valor": 260.0,
+    "grupo": "Balanço",
+    "explica": "Velocidade (cm/s) que a batida mais forte dá ao tronco de quem fica em pé."
+   },
+   {
+    "nome": "SwayTwist",
+    "valor": 280.0,
+    "grupo": "Balanço",
+    "explica": "Quanto o tronco torce para longe do contato (graus/s)."
+   },
+   {
+    "nome": "SwayTime",
+    "valor": 0.9,
+    "grupo": "Balanço",
+    "explica": "Tempo (s) do balanço na batida mais forte; na mais leve, a metade."
+   },
+   {
+    "nome": "SwayWeight",
+    "valor": 0.8,
+    "grupo": "Balanço",
+    "explica": "Parte da física na pose, no começo."
+   },
+   {
+    "nome": "PullBack",
+    "valor": 900.0,
+    "grupo": "Balanço",
+    "explica": "Força que puxa cada osso de volta para o clipe, e o freio dela."
+   },
+   {
+    "nome": "PullDamping",
+    "valor": 70.0,
+    "grupo": "Balanço",
+    "explica": ""
+   },
+   {
+    "nome": "FallKick",
+    "valor": 380.0,
+    "grupo": "Queda",
+    "explica": "Velocidade (cm/s) que a batida mais forte dá a quem cai, no corpo todo, e a mais no tronco."
+   },
+   {
+    "nome": "FallKickChest",
+    "valor": 330.0,
+    "grupo": "Queda",
+    "explica": ""
+   },
+   {
+    "nome": "FallMaxTime",
+    "valor": 3.0,
+    "grupo": "Queda",
+    "explica": "No máximo isto (s) solto antes de contar como deitado."
+   },
+   {
+    "nome": "GetUpBlend",
+    "valor": 0.45,
+    "grupo": "Queda",
+    "explica": "Tempo (s) para a física entregar o corpo ao clipe de levantar."
+   },
+   {
+    "nome": "MaxAtOnce",
+    "valor": 8.0,
+    "grupo": "Peso",
+    "explica": "Quantos zumbis com física de impacto ao mesmo tempo, e até que distância da câmera (cm). Os outros ficam só com o clipe."
+   },
+   {
+    "nome": "MaxDistance",
+    "valor": 3000.0,
+    "grupo": "Peso",
+    "explica": ""
+   }
+  ],
+  "ZombieRecord": [
+   {
+    "nome": "Seed",
+    "valor": 0.0,
+    "grupo": "",
+    "explica": "Zumbi longe de todos: só estes dados. A semente refaz o mesmo corpo, roupa, tamanho e jeito de andar."
+   },
+   {
+    "nome": "PopId",
+    "valor": 0.0,
+    "grupo": "",
+    "explica": "Morador da cidade (UPZPopulationSubsystem). 0 = zumbi de teste ou posto à mão."
+   },
+   {
+    "nome": "Yaw",
+    "valor": 0.0,
+    "grupo": "",
+    "explica": ""
+   },
+   {
+    "nome": "bHasTarget",
+    "valor": false,
+    "grupo": "",
+    "explica": "Para onde ia. Sem destino, fica onde está."
+   },
+   {
+    "nome": "bHunting",
+    "valor": false,
+    "grupo": "",
+    "explica": ""
+   },
+   {
+    "nome": "bWalks",
+    "valor": true,
+    "grupo": "",
+    "explica": ""
+   },
+   {
+    "nome": "SearchLeft",
+    "valor": 0.0,
+    "grupo": "",
+    "explica": ""
+   },
+   {
+    "nome": "WalkSpeed",
+    "valor": 60.0,
+    "grupo": "",
+    "explica": "Velocidades dele (cm/s), para andar só nos dados."
+   },
+   {
+    "nome": "ChaseSpeed",
+    "valor": 90.0,
+    "grupo": "",
+    "explica": ""
+   },
+   {
+    "nome": "bCanBite",
+    "valor": true,
+    "grupo": "",
+    "explica": "Ferimentos."
+   },
+   {
+    "nome": "ChestHits",
+    "valor": 0.0,
+    "grupo": "",
+    "explica": ""
+   },
+   {
+    "nome": "BackHits",
+    "valor": 0.0,
+    "grupo": "",
+    "explica": ""
+   },
+   {
+    "nome": "Rate",
+    "valor": 1.0,
+    "grupo": "",
+    "explica": "Clipe que toca uma vez: tiro, empurrão, queda, levantar, cerca."
+   },
+   {
+    "nome": "BlendIn",
+    "valor": 0.12,
+    "grupo": "",
+    "explica": ""
+   },
+   {
+    "nome": "Lead",
+    "valor": 0.0,
+    "grupo": "",
+    "explica": ""
+   },
+   {
+    "nome": "StartedAt",
+    "valor": 0.0,
+    "grupo": "",
+    "explica": "Relógio do servidor quando começou."
+   },
+   {
+    "nome": "bDead",
+    "valor": false,
+    "grupo": "",
+    "explica": "Muda a cada disparo: o mesmo clipe pode tocar duas vezes seguidas."
+   },
+   {
+    "nome": "Impulse",
+    "valor": 0.0,
+    "grupo": "",
+    "explica": ""
+   }
+  ],
+  "ZombieSenseSettings": [
+   {
+    "nome": "CrouchSightScale",
+    "valor": 0.5,
+    "grupo": "Visão",
+    "explica": "Com o player agachado, a distância de visão cai para esta fração."
+   },
+   {
+    "nome": "CrouchSenseScale",
+    "valor": 0.45,
+    "grupo": "Visão",
+    "explica": "Agachado, até onde ele sente o player pelas costas, como fração do normal."
+   },
+   {
+    "nome": "SightInterval",
+    "valor": 0.2,
+    "grupo": "Visão",
+    "explica": "De quanto em quanto tempo cada zumbi confere se vê (s). Cada um começa num momento diferente."
+   },
+   {
+    "nome": "LoseSightSeconds",
+    "valor": 6.0,
+    "grupo": "Visão",
+    "explica": "Sem ver nem ouvir por este tempo, desiste de perseguir e procura em volta (s)."
+   },
+   {
+    "nome": "SearchSpots",
+    "valor": 2.0,
+    "grupo": "Procura",
+    "explica": "Quantos lugares em volta ele confere antes de voltar a vagar."
+   },
+   {
+    "nome": "SearchRadius",
+    "valor": 350.0,
+    "grupo": "Procura",
+    "explica": ""
+   },
+   {
+    "nome": "HearDelay",
+    "valor": [
+     0.25,
+     0.9
+    ],
+    "grupo": "Audição",
+    "explica": "Ouviu: fica um instante virado para o som antes de ir (s, sorteado entre os dois)."
+   },
+   {
+    "nome": "WallHearScale",
+    "valor": 0.5,
+    "grupo": "Audição",
+    "explica": "Com parede no meio, o som chega até esta fração da distância."
+   },
+   {
+    "nome": "HearError",
+    "valor": 0.15,
+    "grupo": "Audição",
+    "explica": "O quanto ele erra o lugar do som, como fração da distância."
+   },
+   {
+    "nome": "CrouchStepRadius",
+    "valor": 100.0,
+    "grupo": "Passos do player",
+    "explica": "Até onde se ouvem os passos (cm)."
+   },
+   {
+    "nome": "FastCrouchStepRadius",
+    "valor": 220.0,
+    "grupo": "Passos do player",
+    "explica": ""
+   },
+   {
+    "nome": "WalkStepRadius",
+    "valor": 350.0,
+    "grupo": "Passos do player",
+    "explica": ""
+   },
+   {
+    "nome": "JogStepRadius",
+    "valor": 900.0,
+    "grupo": "Passos do player",
+    "explica": ""
+   },
+   {
+    "nome": "SprintStepRadius",
+    "valor": 1500.0,
+    "grupo": "Passos do player",
+    "explica": ""
+   },
+   {
+    "nome": "HeavyStepScale",
+    "valor": 1.4,
+    "grupo": "Passos do player",
+    "explica": "Com a carga máxima, os passos se ouvem mais longe (multiplica)."
+   },
+   {
+    "nome": "StepInterval",
+    "valor": 0.4,
+    "grupo": "Passos do player",
+    "explica": "De quanto em quanto tempo os passos avisam os zumbis (s)."
+   }
+  ],
+  "AnimInstanceV2": [
+   {
+    "nome": "GroundSpeed",
+    "valor": 0.0,
+    "grupo": "Locomotion",
+    "explica": "Base C++ do ABP_PlayerV2. Lê o personagem na thread do jogo e entrega valores prontos ao AnimGraph (multithread). Camadas do grafo: locomoção base -> tronco/olhar -> slot Action (montages) -> Linked Anim Layer da arma -> IK de mãos e pés."
+   },
+   {
+    "nome": "bIsMoving",
+    "valor": false,
+    "grupo": "Locomotion",
+    "explica": ""
+   },
+   {
+    "nome": "bIsFalling",
+    "valor": false,
+    "grupo": "Locomotion",
+    "explica": ""
+   },
+   {
+    "nome": "MovingSpeedThreshold",
+    "valor": 3.0,
+    "grupo": "Locomotion",
+    "explica": "Velocidade acima da qual conta como andando (cm/s)."
+   },
+   {
+    "nome": "SpineBoneCount",
+    "valor": 5.0,
+    "grupo": "Look",
+    "explica": "Quantos ossos da coluna dividem a torção do tronco."
+   },
+   {
+    "nome": "bMirrorAction",
+    "valor": false,
+    "grupo": "Hands",
+    "explica": "Ação da mão esquerda: a animação (feita para a direita) toca espelhada."
+   },
+   {
+    "nome": "RightHandIKAlpha",
+    "valor": 0.0,
+    "grupo": "Hands",
+    "explica": "Quanto cada mão vai até o alvo (0..1), da curva HandIK das animações de pegar."
+   },
+   {
+    "nome": "LeftHandIKAlpha",
+    "valor": 0.0,
+    "grupo": "Hands",
+    "explica": ""
+   },
+   {
+    "nome": "RifleGripAlpha",
+    "valor": 0.0,
+    "grupo": "Hands",
+    "explica": "Quanto a pegada do rifle vale (0 em recarga, tiro e ações, que já são poses feitas para a arma)."
+   },
+   {
+    "nome": "RifleGripBlendTime",
+    "valor": 0.15,
+    "grupo": "Hands",
+    "explica": "Tempo (s) para a pegada do rifle entrar e sair."
+   },
+   {
+    "nome": "AimChestLiftDegrees",
+    "valor": 22.0,
+    "grupo": "Mira",
+    "explica": "Mira do Mixamo com rifle: as animações vêm corcundas. Levanta o peito (graus, somando spine_03 e spine_04) e gira os braços o mesmo tanto ao contrário em volta da linha dos ombros: o rifle não muda de direção."
+   },
+   {
+    "nome": "ChestLiftAlpha",
+    "valor": 0.0,
+    "grupo": "Mira",
+    "explica": ""
+   },
+   {
+    "nome": "RifleLowTurnRate",
+    "valor": 420.0,
+    "grupo": "Arma",
+    "explica": "Rifle novo abaixado: velocidade máxima do cano no mundo (graus/s) e quanto a coluna pode torcer para isso (graus)."
+   },
+   {
+    "nome": "RifleLowMaxTwist",
+    "valor": 55.0,
+    "grupo": "Arma",
+    "explica": ""
+   },
+   {
+    "nome": "RifleRunLift",
+    "valor": [
+     7.0,
+     12.0
+    ],
+    "grupo": "Arma",
+    "explica": "Correndo com o rifle no peito e as pernas sem arma: o quadril já inclina, então o tronco levanta (graus, X no trote e Y na corrida rápida)."
+   },
+   {
+    "nome": "RecoilPitch",
+    "valor": 5.0,
+    "grupo": "Arma",
+    "explica": "Coice da pistola feito no código: quanto o cano sobe no pico (graus) e quanto as mãos recuam (cm)."
+   },
+   {
+    "nome": "RecoilPush",
+    "valor": 1.5,
+    "grupo": "Arma",
+    "explica": ""
+   },
+   {
+    "nome": "PistolLevelMax",
+    "valor": 20.0,
+    "grupo": "Arma",
+    "explica": "Pistola mirando: até quantos graus os braços compensam o passo para o cano ficar reto."
+   },
+   {
+    "nome": "RecoilFrequency",
+    "valor": 26.0,
+    "grupo": "Arma",
+    "explica": "Velocidade (rad/s) e amortecimento da volta do coice."
+   },
+   {
+    "nome": "RecoilDamping",
+    "valor": 0.7,
+    "grupo": "Arma",
+    "explica": ""
+   },
+   {
+    "nome": "SupportGripBlendTime",
+    "valor": 0.2,
+    "grupo": "Hands",
+    "explica": "Tempo (s) para a mão de apoio encostar/soltar da arma."
+   }
+  ],
+  "ArmedLocomotionAnimInstance": [
+   {
+    "nome": "Direction",
+    "valor": 0.0,
+    "grupo": "Armada",
+    "explica": "Locomoção com pistola (duas mãos) e rifle a partir dos pacotes do Mixamo (Pistol Handgun Locomotion e Shooter). Roda como grafo ligado dentro do ABP_PlayerV2, no nó de locomoção (tag \"Locomotion\"); os slots de tiro e recarga, a coluna, o IK e o espelho continuam no ABP_PlayerV2. Blend Space: X = direção do movimento em relação ao corpo (-180..180, + = direita), Y = marcha (0 parado, 1 andar, 2 correr). A velocidade de reprodução acompanha a velocidade real para os pés não patinarem."
+   },
+   {
+    "nome": "Gait",
+    "valor": 0.0,
+    "grupo": "Armada",
+    "explica": ""
+   },
+   {
+    "nome": "PlayRate",
+    "valor": 1.0,
+    "grupo": "Armada",
+    "explica": ""
+   },
+   {
+    "nome": "Speed",
+    "valor": 0.0,
+    "grupo": "Armada",
+    "explica": ""
+   },
+   {
+    "nome": "bRifle",
+    "valor": false,
+    "grupo": "Armada",
+    "explica": ""
+   },
+   {
+    "nome": "bAiming",
+    "valor": false,
+    "grupo": "Armada",
+    "explica": ""
+   },
+   {
+    "nome": "bMixamoLegs",
+    "valor": false,
+    "grupo": "Armada",
+    "explica": "Verdadeiro = corpo inteiro do Mixamo (andando, correndo). Falso = pernas do grafo sem arma (parado, giro no lugar, arrancada e parada) com o tronco do Mixamo por cima. Com histerese por velocidade."
+   },
+   {
+    "nome": "bRifleSprint",
+    "valor": false,
+    "grupo": "Armada",
+    "explica": "Corrida rápida com o rifle (arma abaixada): corpo inteiro no sprint do Pro Rifle Pack."
+   },
+   {
+    "nome": "SprintPlayRate",
+    "valor": 1.0,
+    "grupo": "Armada",
+    "explica": ""
+   },
+   {
+    "nome": "bProRifle",
+    "valor": false,
+    "grupo": "Armada",
+    "explica": "Grafo do Pro Rifle: rifle mirando é corpo inteiro (também parado) e há Blend Space agachado."
+   },
+   {
+    "nome": "bRifleCrouch",
+    "valor": false,
+    "grupo": "Armada",
+    "explica": ""
+   },
+   {
+    "nome": "bRifleNovo",
+    "valor": false,
+    "grupo": "Armada",
+    "explica": "Conjunto \"rifle novo\" (pz.ProRifle 2): clipes já com punho, cano e peito certos; corre abaixado de corpo inteiro."
+   },
+   {
+    "nome": "bRestCrouch",
+    "valor": false,
+    "grupo": "Armada",
+    "explica": "Rifle novo: agachado com a arma abaixada, o descanso é outro."
+   },
+   {
+    "nome": "RunBlend",
+    "valor": 1.0,
+    "grupo": "Armada",
+    "explica": "Rifle novo, linha do Blend Space de correr abaixado: 1 corrida, 2 corrida rápida."
+   },
+   {
+    "nome": "bRunFreeLegs",
+    "valor": false,
+    "grupo": "Armada",
+    "explica": "Rifle novo, correndo abaixado: pernas, quadril e inclinação da corrida sem arma (fazem a curva), tronco do clipe do rifle."
+   },
+   {
+    "nome": "RunPhase",
+    "valor": 0.0,
+    "grupo": "Armada",
+    "explica": "Tempo (0 a 1) do clipe do tronco, preso à passada das pernas."
+   },
+   {
+    "nome": "RunClipLeftFootPhase",
+    "valor": 0.207,
+    "grupo": "Armada",
+    "explica": "Tempo (0 a 1) em que os clipes de corrida têm o pé esquerdo mais à frente (medido: 0,20 e 0,21)."
+   },
+   {
+    "nome": "RifleLowRunSpeed",
+    "valor": 394.0,
+    "grupo": "Armada",
+    "explica": "Velocidade natural (cm/s) da corrida com o rifle abaixado (rifle novo)."
+   },
+   {
+    "nome": "RunToSprint",
+    "valor": [
+     540.0,
+     680.0
+    ],
+    "grupo": "Armada",
+    "explica": "Rifle novo: faixa de velocidade em que a corrida passa para a corrida rápida."
+   },
+   {
+    "nome": "CrouchGait",
+    "valor": 0.0,
+    "grupo": "Armada",
+    "explica": ""
+   },
+   {
+    "nome": "CrouchPlayRate",
+    "valor": 1.0,
+    "grupo": "Armada",
+    "explica": ""
+   },
+   {
+    "nome": "CrouchWalkSpeed",
+    "valor": 181.0,
+    "grupo": "Armada",
+    "explica": "Velocidade natural (cm/s) do andar agachado com o rifle."
+   },
+   {
+    "nome": "RifleSprintSpeed",
+    "valor": 640.0,
+    "grupo": "Armada",
+    "explica": "Velocidade natural (cm/s) do sprint do rifle, medida na importação."
+   },
+   {
+    "nome": "RifleSprintMinSpeed",
+    "valor": 380.0,
+    "grupo": "Armada",
+    "explica": "O sprint entra acima desta velocidade (abaixo, as pernas antigas fazem a arrancada)."
+   },
+   {
+    "nome": "MixamoLegsOnSpeed",
+    "valor": 40.0,
+    "grupo": "Armada",
+    "explica": "Acima desta velocidade (cm/s), com intenção de andar, as pernas passam para o Mixamo."
+   },
+   {
+    "nome": "MixamoLegsOffSpeed",
+    "valor": 15.0,
+    "grupo": "Armada",
+    "explica": "Abaixo desta velocidade as pernas voltam para o grafo sem arma."
+   },
+   {
+    "nome": "WalkInSpeed",
+    "valor": 60.0,
+    "grupo": "Armada",
+    "explica": "Até esta velocidade o andar se mistura com o parado."
+   },
+   {
+    "nome": "MinPlayRate",
+    "valor": 0.45,
+    "grupo": "Armada",
+    "explica": ""
+   },
+   {
+    "nome": "MaxPlayRate",
+    "valor": 1.6,
+    "grupo": "Armada",
+    "explica": ""
+   },
+   {
+    "nome": "GaitInterpSpeed",
+    "valor": 5.0,
+    "grupo": "Armada",
+    "explica": "Rapidez da troca entre a linha de andar e a de correr."
+   }
+  ],
+  "BiteSceneSettings": [
+   {
+    "nome": "FlinchRate",
+    "valor": 1.2,
+    "grupo": "Trechos",
+    "explica": "Mordido andando, sem a cena: reação curta, só no tronco."
+   },
+   {
+    "nome": "Distance",
+    "valor": 103.0,
+    "grupo": "Ajuste",
+    "explica": "Distância entre os dois na cena (cm)."
+   },
+   {
+    "nome": "AlignSeconds",
+    "valor": 0.27,
+    "grupo": "Ajuste",
+    "explica": "Tempo para os dois chegarem ao lugar e à pose (s)."
+   },
+   {
+    "nome": "StruggleSeconds",
+    "valor": 1.8,
+    "grupo": "Ajuste",
+    "explica": "Lutando, tempo para se soltar antes da mordida (s)."
+   },
+   {
+    "nome": "MinStruggleSeconds",
+    "valor": 0.5,
+    "grupo": "Ajuste",
+    "explica": "A luta aparece pelo menos isto, mesmo apertando muito rápido (s)."
+   },
+   {
+    "nome": "BiteAt",
+    "valor": 0.6,
+    "grupo": "Ajuste",
+    "explica": "Momento da mordida no trecho Bitten (s): conta o dano."
+   },
+   {
+    "nome": "BiteEnd",
+    "valor": 1.05,
+    "grupo": "Ajuste",
+    "explica": "Mordida que não derruba: daqui ele empurra o zumbi (s)."
+   },
+   {
+    "nome": "FreeMoveAt",
+    "valor": 0.95,
+    "grupo": "Ajuste",
+    "explica": "Soltou-se: a partir daqui andar já corta o resto do gesto (s)."
+   },
+   {
+    "nome": "EatSeconds",
+    "valor": 15.0,
+    "grupo": "Ajuste",
+    "explica": "O zumbi come o corpo por este tempo (s)."
+   }
+  ],
+  "BrushSettings": [
+   {
+    "nome": "Frame",
+    "valor": 0.0,
+    "grupo": "Encostar",
+    "explica": "Um momento do movimento. Quadros a 30 por segundo; 0 = encostou."
+   },
+   {
+    "nome": "Away",
+    "valor": 0.0,
+    "grupo": "Encostar",
+    "explica": "Para longe do obstáculo (cm; negativo = encosta)."
+   },
+   {
+    "nome": "Down",
+    "valor": 0.0,
+    "grupo": "Encostar",
+    "explica": ""
+   },
+   {
+    "nome": "Lean",
+    "valor": 0.0,
+    "grupo": "Encostar",
+    "explica": "Inclina o tronco para longe (graus)."
+   },
+   {
+    "nome": "Turn",
+    "valor": 0.0,
+    "grupo": "Encostar",
+    "explica": "Vira o tronco para o obstáculo (graus)."
+   },
+   {
+    "nome": "StrengthByAngle",
+    "valor": [
+     0.75,
+     1.2
+    ],
+    "grupo": "Dinamico",
+    "explica": "Força quase paralelo (X) e vindo com ângulo (Y). 1 = igual ao vídeo."
+   },
+   {
+    "nome": "FullAngle",
+    "valor": 22.0,
+    "grupo": "Dinamico",
+    "explica": "Graus em que a força chega ao máximo."
+   },
+   {
+    "nome": "StrengthBySpeed",
+    "valor": [
+     0.9,
+     1.1
+    ],
+    "grupo": "Dinamico",
+    "explica": "Força no passo mais lento (X) e no mais rápido (Y) de cada marcha."
+   },
+   {
+    "nome": "MaxStrength",
+    "valor": 1.2,
+    "grupo": "Dinamico",
+    "explica": "Teto da força: acima disso o quadril chega perto demais do móvel."
+   },
+   {
+    "nome": "StrengthVariation",
+    "valor": 0.12,
+    "grupo": "Dinamico",
+    "explica": "Para não repetir igual: força, ritmo (frações), altura e distância da mão (cm) e giro dos dedos (graus), para mais e para menos."
+   },
+   {
+    "nome": "RateVariation",
+    "valor": 0.06,
+    "grupo": "Dinamico",
+    "explica": ""
+   },
+   {
+    "nome": "HandHeightVariation",
+    "valor": 5.0,
+    "grupo": "Dinamico",
+    "explica": ""
+   },
+   {
+    "nome": "HandAheadVariation",
+    "valor": 4.0,
+    "grupo": "Dinamico",
+    "explica": ""
+   },
+   {
+    "nome": "FingerVariation",
+    "valor": 9.0,
+    "grupo": "Dinamico",
+    "explica": ""
+   },
+   {
+    "nome": "HandHeight",
+    "valor": 122.0,
+    "grupo": "Mao",
+    "explica": "Altura da palma na parede e o quanto ela encosta à frente do corpo (cm)."
+   },
+   {
+    "nome": "HandAhead",
+    "valor": 40.0,
+    "grupo": "Mao",
+    "explica": ""
+   },
+   {
+    "nome": "FingerDegrees",
+    "valor": 45.0,
+    "grupo": "Mao",
+    "explica": "Dedos: 0 = para a frente, 90 = para cima."
+   },
+   {
+    "nome": "OverTop",
+    "valor": 14.0,
+    "grupo": "Mao",
+    "explica": "Móvel: a mão passa a pelo menos esta altura do topo (cm)."
+   },
+   {
+    "nome": "SteerGap",
+    "valor": 8.0,
+    "grupo": "Desvio",
+    "explica": "Desvio: o caminho contorna a superfície quando a cápsula está a menos que isto (cm). 0 = desliga só o desvio."
+   },
+   {
+    "nome": "CutSeconds",
+    "valor": 0.17,
+    "grupo": "Dinamico",
+    "explica": "Interrupção: segundos para o corpo voltar."
+   },
+   {
+    "nome": "ReleaseGap",
+    "valor": 25.0,
+    "grupo": "Dinamico",
+    "explica": "Só encosta de novo depois de se afastar isto da superfície (cm) ou de passar este tempo (s) longe dela."
+   }
+  ],
+  "BumpComponent": [
+   {
+    "nome": "bStrong",
+    "valor": false,
+    "grupo": "",
+    "explica": "Uma batida decidida pelo servidor."
+   },
+   {
+    "nome": "PushBack",
+    "valor": 0.0,
+    "grupo": "",
+    "explica": ""
+   },
+   {
+    "nome": "StepMaxHeight",
+    "valor": 40.0,
+    "grupo": "Bump",
+    "explica": "Até aqui é degrau (limitado ao que a cápsula sobe, MaxStepHeight); até LowMaxHeight é muro baixo; acima é parede."
+   },
+   {
+    "nome": "LowMaxHeight",
+    "valor": 110.0,
+    "grupo": "Bump",
+    "explica": ""
+   },
+   {
+    "nome": "StepTripChance",
+    "valor": 0.15,
+    "grupo": "Bump",
+    "explica": "Chance de tropeçar num degrau correndo."
+   },
+   {
+    "nome": "PushBackSpeed",
+    "valor": [
+     170.0,
+     320.0
+    ],
+    "grupo": "Bump",
+    "explica": "Recuo da cápsula (cm/s) e tempo sem andar."
+   },
+   {
+    "nome": "ReactDuration",
+    "valor": [
+     0.45,
+     0.8
+    ],
+    "grupo": "Bump",
+    "explica": ""
+   },
+   {
+    "nome": "TorsoKick",
+    "valor": [
+     220.0,
+     420.0
+    ],
+    "grupo": "Bump",
+    "explica": "Empurrão no tronco (variação de velocidade, cm/s)."
+   },
+   {
+    "nome": "StaminaCost",
+    "valor": [
+     5.0,
+     10.0
+    ],
+    "grupo": "Bump",
+    "explica": "Fôlego gasto e raio do barulho (zumbis)."
+   },
+   {
+    "nome": "NoiseRadius",
+    "valor": 500.0,
+    "grupo": "Bump",
+    "explica": ""
+   },
+   {
+    "nome": "ReactBlendWeight",
+    "valor": 0.65,
+    "grupo": "Bump",
+    "explica": "Quanto a física do tronco aparece na reação (o resto é a animação)."
+   },
+   {
+    "nome": "FallOverLift",
+    "valor": 200.0,
+    "grupo": "Bump",
+    "explica": "Impulso para cima na bacia ao cair por cima do muro (cm/s)."
+   },
+   {
+    "nome": "FallOverForward",
+    "valor": 120.0,
+    "grupo": "Bump",
+    "explica": "Empurrão extra do tronco para a frente ao cair por cima do muro (cm/s); sem ele dobrava sobre o topo e voltava."
+   }
+  ],
+  "CharacterV2": [
+   {
+    "nome": "MappingPriority",
+    "valor": 0.0,
+    "grupo": "Input",
+    "explica": "Shift pediu a corrida. Como no player antigo: com o rifle na mão ele volta para a bandoleira e corre; com a pistola na mão não dá para correr (false = o controle volta para o andar)."
+   },
+   {
+    "nome": "ActionMappingPriority",
+    "valor": 1.0,
+    "grupo": "Input",
+    "explica": "Mapa de teclas do player novo (E interagir, G soltar), por cima do padrão."
+   },
+   {
+    "nome": "OneHandSpreadMultiplier",
+    "valor": 1.6,
+    "grupo": "Arma",
+    "explica": "A mira espalha mais com a pistola numa mão só."
+   },
+   {
+    "nome": "bPistolOneHandChoice",
+    "valor": false,
+    "grupo": "Arma",
+    "explica": "Escolha do jogador (X); vale enquanto a pistola estiver na mão direita."
+   }
+  ],
+  "ClothingComponent": [
+   {
+    "nome": "bCoversInnerTorso",
+    "valor": false,
+    "grupo": "Roupa",
+    "explica": "Peça de fora fechada no tronco: esconde a peça do lugar \"Tronco\" por baixo (não aparece e não atravessa)."
+   },
+   {
+    "nome": "DangleStiffness",
+    "valor": 60.0,
+    "grupo": "Roupa|Balanco",
+    "explica": "Material base com parâmetro de cor \"Cor\" (as peças de teste não têm textura)."
+   },
+   {
+    "nome": "DangleDamping",
+    "valor": 9.0,
+    "grupo": "Roupa|Balanco",
+    "explica": ""
+   },
+   {
+    "nome": "LiftDegrees",
+    "valor": 14.0,
+    "grupo": "Roupa|Balanco",
+    "explica": "Quanto a capa levanta para trás na corrida (graus por osso, na velocidade RunSpeedForLift)."
+   },
+   {
+    "nome": "RunSpeedForLift",
+    "valor": 650.0,
+    "grupo": "Roupa|Balanco",
+    "explica": ""
+   },
+   {
+    "nome": "FlutterDegrees",
+    "valor": 3.0,
+    "grupo": "Roupa|Balanco",
+    "explica": "Tremida do pano correndo (graus)."
+   },
+   {
+    "nome": "AccelKick",
+    "valor": 10.0,
+    "grupo": "Roupa|Balanco",
+    "explica": "Empurrão da aceleração/virada (graus por 1000 cm/s² ou por 180°/s)."
+   },
+   {
+    "nome": "TurnKick",
+    "valor": 8.0,
+    "grupo": "Roupa|Balanco",
+    "explica": ""
+   }
+  ],
+  "CrowdSettings": [
+   {
+    "nome": "ContactFrame",
+    "valor": 13.0,
+    "grupo": "Gesto",
+    "explica": "Quadro (30 por segundo) em que encosta."
+   },
+   {
+    "nome": "ContactForward",
+    "valor": 74.0,
+    "grupo": "Gesto",
+    "explica": "Distância à frente (cm, centro a centro) do zumbi nessa hora."
+   },
+   {
+    "nome": "HandFrames",
+    "valor": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "grupo": "Gesto",
+    "explica": "Mão levada ao zumbi: começa a ir, encostou, solta, voltou (quadros). Tudo zero = sem mão."
+   },
+   {
+    "nome": "bLeftHand",
+    "valor": false,
+    "grupo": "Gesto",
+    "explica": ""
+   },
+   {
+    "nome": "bRightHand",
+    "valor": false,
+    "grupo": "Gesto",
+    "explica": ""
+   },
+   {
+    "nome": "BlendIn",
+    "valor": 0.23,
+    "grupo": "Gestos",
+    "explica": "Ajustes de passar entre os zumbis. O jogo usa /Game/PZ/PlayerV2/Data/DA_PZ_Multidao, se existir; senão, estes valores."
+   },
+   {
+    "nome": "BlendOut",
+    "valor": 0.33,
+    "grupo": "Gestos",
+    "explica": ""
+   },
+   {
+    "nome": "ClipSpeed",
+    "valor": 109.0,
+    "grupo": "Gestos",
+    "explica": "Velocidade (cm/s) em que os clipes foram feitos: o ritmo do gesto acompanha a chegada real."
+   },
+   {
+    "nome": "PlayRate",
+    "valor": [
+     0.9,
+     1.7
+    ],
+    "grupo": "Gestos",
+    "explica": ""
+   },
+   {
+    "nome": "MaxSide",
+    "valor": 65.0,
+    "grupo": "Gestos",
+    "explica": "Até esta distância para o lado (cm) o zumbi está no caminho; abaixo de TightSide usa o ombro."
+   },
+   {
+    "nome": "TightSide",
+    "valor": 18.0,
+    "grupo": "Gestos",
+    "explica": ""
+   },
+   {
+    "nome": "Cooldown",
+    "valor": 0.15,
+    "grupo": "Gestos",
+    "explica": "Espera entre gestos e antes de repetir com o mesmo zumbi (s)."
+   },
+   {
+    "nome": "SameZombieWait",
+    "valor": 1.2,
+    "grupo": "Gestos",
+    "explica": ""
+   },
+   {
+    "nome": "ContactHeight",
+    "valor": 134.0,
+    "grupo": "Mão",
+    "explica": "Altura do contato acima dos pés do zumbi (cm): player em pé, no ombro; agachado, no quadril."
+   },
+   {
+    "nome": "CrouchContactHeight",
+    "valor": 88.0,
+    "grupo": "Mão",
+    "explica": ""
+   },
+   {
+    "nome": "PalmGap",
+    "valor": 2.0,
+    "grupo": "Mão",
+    "explica": "Folga entre a palma e o corpo (cm)."
+   },
+   {
+    "nome": "MaxHandPull",
+    "valor": 28.0,
+    "grupo": "Mão",
+    "explica": "Se o corpo do zumbi está mais longe que isto da palma do clipe (cm), a mão fica no clipe."
+   },
+   {
+    "nome": "TouchGap",
+    "valor": 14.0,
+    "grupo": "Velocidade",
+    "explica": "Folga entre as cápsulas (cm) para contar como encostado."
+   },
+   {
+    "nome": "SpeedScales",
+    "valor": [
+     0.75,
+     0.55,
+     0.1
+    ],
+    "grupo": "Velocidade",
+    "explica": "Velocidade com um encostado, com dois ou mais, e cercado."
+   },
+   {
+    "nome": "LaneLength",
+    "valor": 105.0,
+    "grupo": "Velocidade",
+    "explica": "Um caminho está livre se nenhum zumbi fica nele até esta distância (cm)."
+   },
+   {
+    "nome": "CrashMinFront",
+    "valor": 0.45,
+    "grupo": "Trombada",
+    "explica": "Trombada, só na corrida rápida (a partir de TripMinSpeed). Parte da velocidade que precisa ir contra o zumbi; menos que isso ele só abre passagem."
+   },
+   {
+    "nome": "CrashZombieFall",
+    "valor": 0.4,
+    "grupo": "Trombada",
+    "explica": "Um zumbi: chance de ele cair (senão cambaleia)."
+   },
+   {
+    "nome": "CrashSlide",
+    "valor": 320.0,
+    "grupo": "Trombada",
+    "explica": "Quem cai sozinho desliza para o lado nesta velocidade (cm/s), para fora do caminho."
+   },
+   {
+    "nome": "CrashStopCount",
+    "valor": 2.0,
+    "grupo": "Trombada",
+    "explica": "Tantos zumbis juntos à frente param o player: ele bate e cambaleia."
+   },
+   {
+    "nome": "CrashPlayerFall",
+    "valor": 0.25,
+    "grupo": "Trombada",
+    "explica": "Batendo no grupo: chance de o player cair. Com o Espaço segurado nunca cai."
+   },
+   {
+    "nome": "CrashPushBack",
+    "valor": 170.0,
+    "grupo": "Trombada",
+    "explica": "Recuo do player ao bater no grupo (cm/s)."
+   },
+   {
+    "nome": "CrashGroupGap",
+    "valor": 45.0,
+    "grupo": "Trombada",
+    "explica": "Vão (cm) até onde um zumbi à frente conta como parte do grupo."
+   },
+   {
+    "nome": "CrashPlayRate",
+    "valor": 2.2,
+    "grupo": "Trombada",
+    "explica": "Ritmo máximo do gesto de ombro na corrida."
+   }
+  ],
+  "DoorUserComponent": [
+   {
+    "nome": "WatchRadius",
+    "valor": 2000.0,
+    "grupo": "Door",
+    "explica": "Raio (cm) em que o servidor avisa as portas que há um jogador perto (liga a vigia delas)."
+   },
+   {
+    "nome": "HandleHeight",
+    "valor": 111.0,
+    "grupo": "Door",
+    "explica": "Maçaneta: altura do chão (cm), lugar no comprimento da folha (0 a 1) e quanto ela sai da folha."
+   },
+   {
+    "nome": "HandleAlong",
+    "valor": 0.9,
+    "grupo": "Door",
+    "explica": ""
+   },
+   {
+    "nome": "HandleOut",
+    "valor": 5.0,
+    "grupo": "Door",
+    "explica": ""
+   },
+   {
+    "nome": "ContactDistance",
+    "valor": 62.0,
+    "grupo": "Door",
+    "explica": "Abrindo sem parar: distância (cm) do corpo ao plano da porta quando a mão toca a maçaneta."
+   },
+   {
+    "nome": "PassSpeed",
+    "valor": 200.0,
+    "grupo": "Door",
+    "explica": "Passando pela porta que está abrindo, ele não anda mais rápido que isto (cm/s)."
+   },
+   {
+    "nome": "PendingTime",
+    "valor": 2.0,
+    "grupo": "Door",
+    "explica": "O pedido guardado vale por este tempo (s)."
+   },
+   {
+    "nome": "StandReach",
+    "valor": 150.0,
+    "grupo": "Door",
+    "explica": "Parou no caminho: a até esta distância (cm) abre assim mesmo; mais longe, o pedido cai."
+   },
+   {
+    "nome": "PushHeight",
+    "valor": 130.0,
+    "grupo": "Door",
+    "explica": "Empurrando: altura da palma (cm)."
+   },
+   {
+    "nome": "ReachLimit",
+    "valor": 72.0,
+    "grupo": "Door",
+    "explica": "A mão larga a folha quando ela fica a mais que isto do ombro (cm)."
+   }
+  ],
+  "EquipmentComponent": [
+   {
+    "nome": "BackExtraDepth",
+    "valor": 0.0,
+    "grupo": "Item",
+    "explica": "Afasta as armas das costas para trás (cm), nos dois lados: espaço para a mochila. Pode mudar em jogo."
+   }
+  ],
+  "FireComponent": [
+   {
+    "nome": "ShootingSkill",
+    "valor": 100.0,
+    "grupo": "Tiro",
+    "explica": "Habilidade de tiro 0-100 (100 = tiro certeiro)."
+   },
+   {
+    "nome": "AimSnapDegrees",
+    "valor": 10.0,
+    "grupo": "Tiro",
+    "explica": "Cano a até estes graus do cursor: vale o ponto mirado; mais que isso o tiro segue o cano (ainda virando)."
+   }
+  ],
+  "InteractionComponent": [
+   {
+    "nome": "InteractRadius",
+    "valor": 150.0,
+    "grupo": "Interaction",
+    "explica": "Até onde o player alcança para interagir."
+   },
+   {
+    "nome": "DoorReach",
+    "valor": 200.0,
+    "grupo": "Interaction",
+    "explica": "Andando na direção de uma porta fechada, o E já vale a esta distância; o gesto espera o passo certo."
+   },
+   {
+    "nome": "CursorRadius",
+    "valor": 35.0,
+    "grupo": "Interaction",
+    "explica": "Cursor a até isto da coisa conta como em cima dela."
+   },
+   {
+    "nome": "ScanRate",
+    "valor": 10.0,
+    "grupo": "Interaction",
+    "explica": "Quantas vezes por segundo procura o que está perto."
+   }
+  ],
+  "ItemActionSettings": [
+   {
+    "nome": "ClipSpeed",
+    "valor": 450.0,
+    "grupo": "Clip",
+    "explica": "Velocidade da passada do clipe: o ritmo acompanha a velocidade real, e os pés não patinam."
+   },
+   {
+    "nome": "TouchTime",
+    "valor": 0.32,
+    "grupo": "Clip",
+    "explica": "A mão fecha no item."
+   },
+   {
+    "nome": "DecideTime",
+    "valor": 0.58,
+    "grupo": "Clip",
+    "explica": "Daqui sai para a corrida com o item na mão, ou segue levando a arma às costas."
+   },
+   {
+    "nome": "BackTime",
+    "valor": 0.0,
+    "grupo": "Clip",
+    "explica": "A arma encaixa nas costas (0 = este clipe não leva às costas)."
+   },
+   {
+    "nome": "TouchHand",
+    "valor": [
+     10.0,
+     20.0
+    ],
+    "grupo": "Clip",
+    "explica": "Palma no toque, a partir do centro do corpo: para a frente e para a direita (cm)."
+   },
+   {
+    "nome": "TableHandReach",
+    "valor": [
+     60.0,
+     28.0
+    ],
+    "grupo": "Pegar",
+    "explica": "Pegar de mesa, bancada, cadeira: a mão alcança na altura da cintura."
+   },
+   {
+    "nome": "HighHeightThreshold",
+    "valor": 105.0,
+    "grupo": "Pegar",
+    "explica": "Desta altura para cima (prateleira alta, em cima do armário) usa PickupStandClip."
+   },
+   {
+    "nome": "RunHeights",
+    "valor": [
+     30.0,
+     62.0
+    ],
+    "grupo": "Pegar correndo",
+    "explica": "Altura da pegada: até X usa o clipe do chão, até Y o mais alto; acima disso ele para e pega."
+   },
+   {
+    "nome": "RunSpeeds",
+    "valor": [
+     150.0,
+     560.0
+    ],
+    "grupo": "Pegar correndo",
+    "explica": "Pega sem parar a partir desta velocidade; mais rápido que o máximo (corrida), perde um pouco e depois retoma."
+   },
+   {
+    "nome": "RunHurrySpeed",
+    "valor": 340.0,
+    "grupo": "Pegar correndo",
+    "explica": "Andando devagar, aperta o passo até esta velocidade durante o gesto (senão o clipe toca em câmera lenta)."
+   },
+   {
+    "nome": "WalkSpeeds",
+    "valor": [
+     90.0,
+     280.0
+    ],
+    "grupo": "Pegar andando",
+    "explica": "Mínima e máxima do gesto de andar; acima da máxima é corrida."
+   },
+   {
+    "nome": "WalkLateStart",
+    "valor": 0.28,
+    "grupo": "Pegar andando",
+    "explica": "O começo do clipe é só andar: item mais perto entra até este tempo adiante."
+   },
+   {
+    "nome": "WalkReach",
+    "valor": 230.0,
+    "grupo": "Pegar andando",
+    "explica": "Alcance do E andando (cm)."
+   },
+   {
+    "nome": "RunReach",
+    "valor": [
+     330.0,
+     35.0
+    ],
+    "grupo": "Pegar correndo",
+    "explica": "Correndo, o E alcança mais longe, só para a frente: distância máxima (cm) e abertura (graus para cada lado)."
+   },
+   {
+    "nome": "RunLateStart",
+    "valor": 0.12,
+    "grupo": "Pegar correndo",
+    "explica": "Muito perto: o clipe pode começar até este tempo adiante; menos que isso, para e pega."
+   },
+   {
+    "nome": "StandPlayRate",
+    "valor": 1.0,
+    "grupo": "Pegar",
+    "explica": "Montages antigos: só entram se o trecho acima estiver vazio (até Scripts/pz_trocar_pickup.py rodar)."
+   },
+   {
+    "nome": "FloorPlayRate",
+    "valor": 1.5,
+    "grupo": "Pegar",
+    "explica": ""
+   },
+   {
+    "nome": "FloorHeightThreshold",
+    "valor": 70.0,
+    "grupo": "Pegar",
+    "explica": "Abaixa para pegar se a pegada do item estiver abaixo desta altura (a partir do pé): em pé o braço não alcança."
+   },
+   {
+    "nome": "StandHandReach",
+    "valor": [
+     30.0,
+     9.0
+    ],
+    "grupo": "Pegar",
+    "explica": "Onde a mão alcança na animação em pé, a partir do centro do corpo: X = frente, Y = lado da mão."
+   },
+   {
+    "nome": "FloorHandReach",
+    "valor": [
+     66.0,
+     28.0
+    ],
+    "grupo": "Pegar",
+    "explica": ""
+   },
+   {
+    "nome": "LowSurfaceHandReach",
+    "valor": [
+     84.0,
+     28.0
+    ],
+    "grupo": "Pegar",
+    "explica": "Superfície baixa (mesinha, banco): usa a animação abaixada, mas de mais longe, para o tronco não entrar no móvel; o IK sobe a mão até a pegada."
+   },
+   {
+    "nome": "LowSurfaceMinHeight",
+    "valor": 30.0,
+    "grupo": "Pegar",
+    "explica": "Acima desta altura (e abaixo de FloorHeightThreshold) conta como superfície baixa."
+   },
+   {
+    "nome": "ApproachTolerance",
+    "valor": 12.0,
+    "grupo": "Pegar",
+    "explica": "Andar até o ponto de pegada se estiver mais longe que isto."
+   },
+   {
+    "nome": "ApproachTimeout",
+    "valor": 3.0,
+    "grupo": "Pegar",
+    "explica": "Desiste de andar até o item depois deste tempo."
+   },
+   {
+    "nome": "MaxWristBend",
+    "valor": 0.0,
+    "grupo": "Punho",
+    "explica": "Gestos de item: quanto o punho pode dobrar antes de o cotovelo e o antebraço ajudarem (graus). 0 = desligado; o valor em uso fica no asset (Scripts/pz_punho.py)."
+   },
+   {
+    "nome": "MaxWristTwist",
+    "valor": 60.0,
+    "grupo": "Punho",
+    "explica": "Giro da mão em volta do antebraço; o que passa disso o antebraço gira junto (graus)."
+   },
+   {
+    "nome": "MaxElbowSwing",
+    "valor": 35.0,
+    "grupo": "Punho",
+    "explica": "Quanto o cotovelo pode sair do lugar da animação para aliviar o punho (graus em volta da linha ombro-mão)."
+   },
+   {
+    "nome": "DropPlayRate",
+    "valor": 1.2,
+    "grupo": "Soltar",
+    "explica": "Soltar o item da mão."
+   },
+   {
+    "nome": "HandSwapTime",
+    "valor": 0.5,
+    "grupo": "Trocar de mão",
+    "explica": "Passar o item da mão esquerda para a direita (s)."
+   },
+   {
+    "nome": "HandSwapPoint",
+    "valor": [
+     35.0,
+     25.0
+    ],
+    "grupo": "Trocar de mão",
+    "explica": "Onde as mãos se encontram, a partir do centro do corpo: para a frente, para cima (cm)."
+   },
+   {
+    "nome": "WearTime",
+    "valor": 0.9,
+    "grupo": "Vestir",
+    "explica": "Vestir com as duas mãos (s): as mãos descem até o lugar do corpo, o item encaixa no meio, as mãos voltam."
+   },
+   {
+    "nome": "WearRightHandOffset",
+    "valor": [
+     -2.0,
+     4.0,
+     8.0
+    ],
+    "grupo": "Vestir",
+    "explica": "Onde cada mão segura o item no corpo, em relação a ele (cm, eixos do personagem: frente, direita, cima)."
+   },
+   {
+    "nome": "bRifleWearOverHead",
+    "valor": false,
+    "grupo": "Vestir",
+    "explica": "Rifle pego do chão: true = passa a alça pela cabeça antes de guardar (longo); false = guarda direto no peito."
+   },
+   {
+    "nome": "WearLeftHandOffset",
+    "valor": [
+     7.0,
+     -2.0,
+     4.0
+    ],
+    "grupo": "Vestir",
+    "explica": ""
+   }
+  ],
+  "ItemData": [
+   {
+    "nome": "StartTime",
+    "valor": 0.0,
+    "grupo": "Clip",
+    "explica": "Começa neste tempo do montage (s). Negativo = no fim."
+   },
+   {
+    "nome": "StopTime",
+    "valor": -1.0,
+    "grupo": "Clip",
+    "explica": "Para neste tempo do montage (s). Negativo = toca até a ponta."
+   },
+   {
+    "nome": "PlayRate",
+    "valor": 1.0,
+    "grupo": "Clip",
+    "explica": "Velocidade; negativa toca de trás para frente."
+   },
+   {
+    "nome": "BlendOutTime",
+    "valor": 0.2,
+    "grupo": "Clip",
+    "explica": "Mistura de saída ao parar no StopTime."
+   },
+   {
+    "nome": "TakeTime",
+    "valor": 0.0,
+    "grupo": "Mochila",
+    "explica": "A mochila começa a se mexer: sai do apoio (vestir) ou das costas (tirar)."
+   },
+   {
+    "nome": "LeaveTime",
+    "valor": 0.0,
+    "grupo": "Mochila",
+    "explica": "A mochila chega: às costas (vestir) ou ao apoio (tirar)."
+   },
+   {
+    "nome": "SurfaceHeight",
+    "valor": 0.0,
+    "grupo": "Mochila",
+    "explica": "Altura do apoio na animação, acima dos pés (cm)."
+   },
+   {
+    "nome": "bAutomatic",
+    "valor": false,
+    "grupo": "Tiro",
+    "explica": "Números de uma arma de fogo (mesmos valores de partida do player antigo, APZWeapon::ConfigureAs)."
+   },
+   {
+    "nome": "RoundsPerMinute",
+    "valor": 400.0,
+    "grupo": "Tiro",
+    "explica": "Disparos por minuto."
+   },
+   {
+    "nome": "MagazineSize",
+    "valor": 15.0,
+    "grupo": "Tiro",
+    "explica": ""
+   },
+   {
+    "nome": "Range",
+    "valor": 6000.0,
+    "grupo": "Tiro",
+    "explica": "Alcance (cm)."
+   },
+   {
+    "nome": "HitImpulse",
+    "valor": 25000.0,
+    "grupo": "Tiro",
+    "explica": "Força no que o tiro acerta (objetos com física e corpos)."
+   },
+   {
+    "nome": "SpreadMultiplier",
+    "valor": 1.0,
+    "grupo": "Tiro",
+    "explica": "Multiplica a imprecisão que vem da habilidade."
+   },
+   {
+    "nome": "BloomPerShot",
+    "valor": 1.4,
+    "grupo": "Tiro",
+    "explica": "Quanto cada disparo abre a mira (graus) antes de voltar: o coice na precisão."
+   },
+   {
+    "nome": "DismemberPower",
+    "valor": 0.12,
+    "grupo": "Tiro",
+    "explica": "Chance (0 a 1) de arrancar o membro atingido."
+   },
+   {
+    "nome": "NoiseRadius",
+    "valor": 4000.0,
+    "grupo": "Tiro",
+    "explica": "Raio em que zumbis escutam o tiro (cm)."
+   },
+   {
+    "nome": "PickupHandAlign",
+    "valor": 1.0,
+    "grupo": "Pegada",
+    "explica": "Ao pegar, quanto a mão se alinha com este item onde ele está (0 = mão da animação, 1 = pegada pronta)."
+   },
+   {
+    "nome": "WeightKg",
+    "valor": 0.0,
+    "grupo": "Item",
+    "explica": "Ex.: Item.Type.Pistol."
+   },
+   {
+    "nome": "VolumeLiters",
+    "valor": 0.0,
+    "grupo": "Item",
+    "explica": ""
+   },
+   {
+    "nome": "BreakChance",
+    "valor": 0.0,
+    "grupo": "Item",
+    "explica": "Frágil (garrafa, ovos, vidro): chance de quebrar numa queda. 0 = não quebra."
+   },
+   {
+    "nome": "HandsRequired",
+    "valor": 1.0,
+    "grupo": "Item",
+    "explica": "1 = uma mão; 2 = ocupa as duas."
+   },
+   {
+    "nome": "BackGunDepth",
+    "valor": 0.0,
+    "grupo": "Mochila",
+    "explica": "Vestida, afasta as armas das costas para ficarem por cima dela (cm)."
+   },
+   {
+    "nome": "bEquipInstantly",
+    "valor": false,
+    "grupo": "Corpo",
+    "explica": "Ao pegar, vai direto para o corpo no frame em que a mão fecha, sem animação de vestir (coldre)."
+   },
+   {
+    "nome": "bStowOnPickup",
+    "valor": true,
+    "grupo": "Corpo",
+    "explica": "Ao pegar, guarda sozinho no primeiro lugar livre do corpo (coldre, pistola, rifle)."
+   },
+   {
+    "nome": "bWearWithBothHands",
+    "valor": false,
+    "grupo": "Corpo",
+    "explica": "Vestir precisa das duas mãos (coldre): com algo na outra mão, fica na mão até apertar V, que solta o da outra mão e prende com as duas mãos."
+   },
+   {
+    "nome": "bIsFirearm",
+    "valor": false,
+    "grupo": "Arma de fogo",
+    "explica": "É arma de fogo: o clique esquerdo com ela na mão atira com os números abaixo."
+   }
+  ],
+  "LegHoldComponent": [
+   {
+    "nome": "bRight",
+    "valor": false,
+    "grupo": "",
+    "explica": "Nulo na queda depois que o zumbi largou."
+   },
+   {
+    "nome": "bFacing",
+    "valor": false,
+    "grupo": "",
+    "explica": "De frente para o zumbi quando este trecho começou: chute, mordida e queda usam."
+   }
+  ],
+  "LegHoldSettings": [
+   {
+    "nome": "FreeAt",
+    "valor": 2.0,
+    "grupo": "Saída",
+    "explica": "Daqui o player já manda no corpo; o resto do clipe serve para emendar (s)."
+   },
+   {
+    "nome": "LimpAt",
+    "valor": 0.0,
+    "grupo": "Saída",
+    "explica": "Só na saída mancando: ponto do laço Limp que é igual a FreeAt (s)."
+   },
+   {
+    "nome": "Reach",
+    "valor": 125.0,
+    "grupo": "Agarrar",
+    "explica": "O zumbi agarra a até esta distância, entre os centros (cm)."
+   },
+   {
+    "nome": "HalfAngle",
+    "valor": 65.0,
+    "grupo": "Agarrar",
+    "explica": "E só o que está à frente dele (graus para cada lado)."
+   },
+   {
+    "nome": "MaxPlayerSpeed",
+    "valor": 420.0,
+    "grupo": "Agarrar",
+    "explica": "Quem passa mais rápido que isto escapa da mão (cm/s)."
+   },
+   {
+    "nome": "RetrySeconds",
+    "valor": 3.0,
+    "grupo": "Agarrar",
+    "explica": "Depois de soltar, o mesmo zumbi espera isto (s)."
+   },
+   {
+    "nome": "RestSeconds",
+    "valor": 1.0,
+    "grupo": "Agarrar",
+    "explica": "E qualquer outro espera isto (s)."
+   },
+   {
+    "nome": "WalkSpeed",
+    "valor": 35.0,
+    "grupo": "Andar",
+    "explica": "Velocidade do player com o pé preso (cm/s). É a dos clipes: mudar muito faz o pé patinar."
+   },
+   {
+    "nome": "CycleLength",
+    "valor": 42.0,
+    "grupo": "Andar",
+    "explica": "Quanto o player anda num ciclo dos clipes (cm)."
+   },
+   {
+    "nome": "TurnRate",
+    "valor": 240.0,
+    "grupo": "Andar",
+    "explica": "Giro do corpo com o pé preso (graus/s)."
+   },
+   {
+    "nome": "SwapSeconds",
+    "valor": 0.8,
+    "grupo": "Andar",
+    "explica": "Tempo para as pernas trocarem de lado (s)."
+   },
+   {
+    "nome": "MaxTwist",
+    "valor": 55.0,
+    "grupo": "Andar",
+    "explica": "Torção máxima entre as pernas e o peito (graus)."
+   },
+   {
+    "nome": "Distance",
+    "valor": 100.0,
+    "grupo": "Andar",
+    "explica": "Distância entre os dois, dos clipes (cm)."
+   },
+   {
+    "nome": "Slack",
+    "valor": 40.0,
+    "grupo": "Andar",
+    "explica": "Zumbi preso atrás de algo: passando disto além da distância, a mão escapa (cm)."
+   },
+   {
+    "nome": "LegPhysics",
+    "valor": 0.6,
+    "grupo": "Andar",
+    "explica": "Quanto as pernas do zumbi arrastado seguem a física (0 = só o clipe)."
+   },
+   {
+    "nome": "BiteDelay",
+    "valor": 2.0,
+    "grupo": "Mordida",
+    "explica": "Da mão fechar até a mordida (s)."
+   },
+   {
+    "nome": "RebiteDelay",
+    "valor": 3.0,
+    "grupo": "Mordida",
+    "explica": "Entre uma mordida e a próxima do mesmo agarrão (s)."
+   },
+   {
+    "nome": "BiteAt",
+    "valor": 0.73,
+    "grupo": "Mordida",
+    "explica": "No trecho da mordida, quando os dentes entram (s)."
+   },
+   {
+    "nome": "KickAt",
+    "valor": 0.57,
+    "grupo": "Chute",
+    "explica": "No trecho do chute, quando o pé acerta e a mão abre (s)."
+   },
+   {
+    "nome": "KickEnd",
+    "valor": 1.0,
+    "grupo": "Chute",
+    "explica": "Daqui o player já anda livre (s)."
+   },
+   {
+    "nome": "RunSeconds",
+    "valor": 0.6,
+    "grupo": "Queda",
+    "explica": "Insistir em trotar ou correr por este tempo arrisca a queda (s)."
+   },
+   {
+    "nome": "RunFallChance",
+    "valor": 0.6,
+    "grupo": "Queda",
+    "explica": ""
+   },
+   {
+    "nome": "SecondGrabFallChance",
+    "valor": 0.5,
+    "grupo": "Queda",
+    "explica": "Outro zumbi, em pé, agarra ao mesmo tempo."
+   },
+   {
+    "nome": "FallSeconds",
+    "valor": 1.467,
+    "grupo": "Queda",
+    "explica": "A queda dá lugar ao golpe no chão (s)."
+   },
+   {
+    "nome": "FloorReleaseAt",
+    "valor": 0.7,
+    "grupo": "Queda",
+    "explica": "No golpe no chão, quando o zumbi larga (s)."
+   },
+   {
+    "nome": "ExitAt",
+    "valor": 0.633,
+    "grupo": "Queda",
+    "explica": "No golpe no chão, quando se decide como ele sai: até aqui todas as saídas são iguais (s)."
+   },
+   {
+    "nome": "GetUpSeconds",
+    "valor": 2.0,
+    "grupo": "Queda",
+    "explica": "Do começo do levantar no lugar até o player já poder andar (s)."
+   },
+   {
+    "nome": "FallRoom",
+    "valor": 125.0,
+    "grupo": "Queda",
+    "explica": "Espaço livre exigido para o corpo cair (cm)."
+   }
+  ],
+  "LifeComponent": [
+   {
+    "nome": "bBleeding",
+    "valor": false,
+    "grupo": "",
+    "explica": "O que todas as telas sabem."
+   },
+   {
+    "nome": "bLoose",
+    "valor": false,
+    "grupo": "",
+    "explica": "Desmaiou já caído (corpo solto): não toca a animação de desabar."
+   },
+   {
+    "nome": "bLegWound",
+    "valor": false,
+    "grupo": "",
+    "explica": "Mordida na perna: manca até tratar."
+   }
+  ],
+  "LifeSettings": [
+   {
+    "nome": "MaxHealth",
+    "valor": 100.0,
+    "grupo": "Vida",
+    "explica": "Vida, ferido, desmaio e morte do player. O jogo usa /Game/PZ/PlayerV2/Data/DA_PZ_Vida, se existir."
+   },
+   {
+    "nome": "BiteDamage",
+    "valor": 20.0,
+    "grupo": "Vida",
+    "explica": "Vida perdida na hora da mordida e do arranhão."
+   },
+   {
+    "nome": "ScratchDamage",
+    "valor": 6.0,
+    "grupo": "Vida",
+    "explica": ""
+   },
+   {
+    "nome": "BleedSeconds",
+    "valor": 20.0,
+    "grupo": "Sangramento",
+    "explica": "A mordida sangra por este tempo; outra mordida recomeça a contagem."
+   },
+   {
+    "nome": "BleedPerSecond",
+    "valor": 0.5,
+    "grupo": "Sangramento",
+    "explica": "Vida perdida por segundo sangrando."
+   },
+   {
+    "nome": "HurtBelow",
+    "valor": 45.0,
+    "grupo": "Ferido",
+    "explica": "Abaixo disto anda ferido: mais devagar e sem correr."
+   },
+   {
+    "nome": "HurtSpeedScale",
+    "valor": 0.75,
+    "grupo": "Ferido",
+    "explica": ""
+   },
+   {
+    "nome": "LimpSpeedScale",
+    "valor": 0.6,
+    "grupo": "Ferido",
+    "explica": "Mordido na perna: velocidade até tratar. 120 cm/s: o que o clipe aguenta sem o pé patinar"
+   },
+   {
+    "nome": "FaintBelow",
+    "valor": 15.0,
+    "grupo": "Desmaio",
+    "explica": "Neste valor ou abaixo, desmaia."
+   },
+   {
+    "nome": "FaintSeconds",
+    "valor": 12.0,
+    "grupo": "Desmaio",
+    "explica": ""
+   },
+   {
+    "nome": "WakeHealth",
+    "valor": 28.0,
+    "grupo": "Desmaio",
+    "explica": "Vida ao acordar."
+   },
+   {
+    "nome": "FatalFaint",
+    "valor": 2.0,
+    "grupo": "Desmaio",
+    "explica": "Desmaio de número tal, sem tratar, é morte (2 = o segundo)."
+   },
+   {
+    "nome": "ZombieReach",
+    "valor": 130.0,
+    "grupo": "Desmaio",
+    "explica": "Zumbi a esta distância do desmaiado (cm), por este tempo, mata."
+   },
+   {
+    "nome": "ZombieSeconds",
+    "valor": 1.5,
+    "grupo": "Desmaio",
+    "explica": ""
+   },
+   {
+    "nome": "TreatedHealth",
+    "valor": 60.0,
+    "grupo": "Tratamento",
+    "explica": "Vida mínima depois de tratado."
+   },
+   {
+    "nome": "HurtWalkClipSpeed",
+    "valor": 100.0,
+    "grupo": "Animação",
+    "explica": "Velocidade em que o pé não patina com HurtWalk em velocidade normal (cm/s)."
+   },
+   {
+    "nome": "HurtWalkMaxSpeed",
+    "valor": 230.0,
+    "grupo": "Animação",
+    "explica": "Acima disto volta à locomoção normal."
+   }
+  ],
+  "LocomotionAnimInstance": [
+   {
+    "nome": "OffsetRootMaxRotationError",
+    "valor": -1.0,
+    "grupo": "PZ",
+    "explica": "Quanto o corpo (osso root) pode ficar atrasado em relação à cápsula, em graus; negativo = sem limite. Com a arma erguida o limite evita que, numa virada grande, o braço que já aponta para o alvo atravesse o peito enquanto os pés ainda não giraram. Ligado ao MaxRotationError do Offset Root Bone."
+   },
+   {
+    "nome": "AimingMaxRootLag",
+    "valor": 40.0,
+    "grupo": "PZ",
+    "explica": "Limite usado com a arma erguida."
+   }
+  ],
+  "LocomotionSettings": [
+   {
+    "nome": "WalkSpeed",
+    "valor": 200.0,
+    "grupo": "Ritmo",
+    "explica": "Velocidade (cm/s) de cada ritmo em pé: andar, trotar, correr."
+   },
+   {
+    "nome": "JogSpeed",
+    "valor": 500.0,
+    "grupo": "Ritmo",
+    "explica": ""
+   },
+   {
+    "nome": "SprintSpeed",
+    "valor": 700.0,
+    "grupo": "Ritmo",
+    "explica": ""
+   },
+   {
+    "nome": "CrouchSpeed",
+    "valor": 225.0,
+    "grupo": "Agachado",
+    "explica": "Agachado normal e agachado com Shift (mais rápido)."
+   },
+   {
+    "nome": "FastCrouchSpeed",
+    "valor": 300.0,
+    "grupo": "Agachado",
+    "explica": ""
+   },
+   {
+    "nome": "FastCrouchAnimRate",
+    "valor": 1.3,
+    "grupo": "Agachado",
+    "explica": "O banco só tem o andar agachado: no agachado rápido a animação toca mais rápido."
+   },
+   {
+    "nome": "Acceleration",
+    "valor": 800.0,
+    "grupo": "Aceleração",
+    "explica": "Aceleração andando e trotando."
+   },
+   {
+    "nome": "SprintRampSeconds",
+    "valor": 1.2,
+    "grupo": "Velocidade",
+    "explica": "Embalo da corrida: tempo para ir do trote à velocidade máxima, e quanto demora a mais com a carga máxima."
+   },
+   {
+    "nome": "HeavySprintRampScale",
+    "valor": 2.0,
+    "grupo": "Velocidade",
+    "explica": ""
+   },
+   {
+    "nome": "SprintAccelSpeedRange",
+    "valor": [
+     300.0,
+     700.0
+    ],
+    "grupo": "Aceleração",
+    "explica": "Correndo, a aceleração cai de SprintAccelLow para SprintAccelHigh entre essas velocidades (arranque forte, final suave)."
+   },
+   {
+    "nome": "SprintAccel",
+    "valor": [
+     800.0,
+     300.0
+    ],
+    "grupo": "Aceleração",
+    "explica": ""
+   },
+   {
+    "nome": "BrakingWithInput",
+    "valor": 500.0,
+    "grupo": "Frenagem",
+    "explica": "Frenagem: com o direcional apertado (mudando de direção) e solto (parando)."
+   },
+   {
+    "nome": "BrakingWithoutInput",
+    "valor": 2000.0,
+    "grupo": "Frenagem",
+    "explica": ""
+   },
+   {
+    "nome": "GroundFriction",
+    "valor": [
+     5.0,
+     3.0
+    ],
+    "grupo": "Frenagem",
+    "explica": "Atrito do chão (correndo cai de X para Y até a velocidade de trote)."
+   },
+   {
+    "nome": "BrakingFriction",
+    "valor": 3.0,
+    "grupo": "Frenagem",
+    "explica": "Atrito de frenagem quando o direcional está solto."
+   },
+   {
+    "nome": "SprintStopFriction",
+    "valor": 0.0,
+    "grupo": "Frenagem",
+    "explica": "Parada vindo da corrida, sem direcional: atrito extra. 0 = frenagem constante, no ritmo da animação de parar (700 cm/s: cerca de 0,35 s e 1,2 m). Subir encurta a parada; em 3 volta ao corte antigo (0,2 s)."
+   },
+   {
+    "nome": "SprintStopMinSpeed",
+    "valor": 560.0,
+    "grupo": "Frenagem",
+    "explica": "Só vale se ele soltar o direcional acima desta velocidade (cm/s). Trote e andar param como antes."
+   },
+   {
+    "nome": "LyraAcceleration",
+    "valor": 2400.0,
+    "grupo": "Lyra",
+    "explica": "Com arma na mão (animação do Lyra): aceleração, frenagem e atrito do próprio Lyra (LyraCharacter.cpp). As partidas e paradas do Lyra são casadas pela distância; com a aceleração do motion matching (800) elas esticavam."
+   },
+   {
+    "nome": "LyraBrakingDeceleration",
+    "valor": 1400.0,
+    "grupo": "Lyra",
+    "explica": ""
+   },
+   {
+    "nome": "LyraGroundFriction",
+    "valor": 8.0,
+    "grupo": "Lyra",
+    "explica": ""
+   },
+   {
+    "nome": "LyraRotationRate",
+    "valor": 720.0,
+    "grupo": "Lyra",
+    "explica": "Giro do corpo no chão com a arma abaixada no Lyra (graus/s; o Lyra usa 720)."
+   },
+   {
+    "nome": "MixamoPistolWalkSpeed",
+    "valor": 240.0,
+    "grupo": "Mixamo",
+    "explica": "Locomoção armada do Mixamo (pz.ArmedAnim 2): velocidades no ritmo natural dos clipes (cm/s, depois da conversão)."
+   },
+   {
+    "nome": "MixamoPistolJogSpeed",
+    "valor": 440.0,
+    "grupo": "Mixamo",
+    "explica": ""
+   },
+   {
+    "nome": "MixamoRifleWalkSpeed",
+    "valor": 130.0,
+    "grupo": "Mixamo",
+    "explica": "O andar mirando do rifle é lento (88 cm/s no clipe); a 130 ele toca 1,5x mais rápido."
+   },
+   {
+    "nome": "MixamoRifleJogSpeed",
+    "valor": 285.0,
+    "grupo": "Mixamo",
+    "explica": ""
+   },
+   {
+    "nome": "MixamoSprintScale",
+    "valor": 1.15,
+    "grupo": "Mixamo",
+    "explica": "Correndo com a arma abaixada: os pacotes não têm corrida rápida, o trote toca um pouco mais rápido."
+   },
+   {
+    "nome": "MixamoAcceleration",
+    "valor": 1600.0,
+    "grupo": "Mixamo",
+    "explica": "Sem clipes de arrancada e parada: arranca e para mais depressa para os pés não deslizarem."
+   },
+   {
+    "nome": "MixamoBrakingDeceleration",
+    "valor": 1400.0,
+    "grupo": "Mixamo",
+    "explica": ""
+   },
+   {
+    "nome": "GroundRotationRate",
+    "valor": -1.0,
+    "grupo": "Giro",
+    "explica": "Giro do corpo no chão (graus/s; -1 = na hora, a animação suaviza) e no ar."
+   },
+   {
+    "nome": "AirRotationRate",
+    "valor": 200.0,
+    "grupo": "Giro",
+    "explica": ""
+   },
+   {
+    "nome": "AimTurnRate",
+    "valor": 450.0,
+    "grupo": "Mira",
+    "explica": "Com arma na mão o corpo todo fica virado para o cursor: giro máximo (graus/s)."
+   },
+   {
+    "nome": "AimTurnInterpSpeed",
+    "valor": 14.0,
+    "grupo": "Mira",
+    "explica": "Suavização do giro de mira (mais alto = cola mais rápido no cursor; o limite acima vale sempre)."
+   },
+   {
+    "nome": "AutoLowerSeconds",
+    "valor": 5.0,
+    "grupo": "Mira",
+    "explica": "Mirando sem atirar por este tempo: a arma entra em descanso na mão (não guarda). Um clique levanta. 0 = nunca."
+   },
+   {
+    "nome": "LightLoadKg",
+    "valor": 8.0,
+    "grupo": "Carga",
+    "explica": "Até este peso nada muda."
+   },
+   {
+    "nome": "HeavyLoadKg",
+    "valor": 30.0,
+    "grupo": "Carga",
+    "explica": "A partir deste peso o efeito é o máximo (entre os dois, cresce em linha reta)."
+   },
+   {
+    "nome": "HeavySpeedScale",
+    "valor": 0.7,
+    "grupo": "Carga",
+    "explica": "Velocidade de todos os ritmos com a carga máxima (1 = igual)."
+   },
+   {
+    "nome": "HeavyAimTurnScale",
+    "valor": 0.5,
+    "grupo": "Carga",
+    "explica": "Giro de mira (AimTurnRate) com a carga máxima."
+   },
+   {
+    "nome": "HeavyStaminaDrainScale",
+    "valor": 2.5,
+    "grupo": "Carga",
+    "explica": "Gasto de fôlego na corrida com a carga máxima (multiplica SprintStaminaPerSecond)."
+   },
+   {
+    "nome": "HeavyTripChanceScale",
+    "valor": 3.0,
+    "grupo": "Carga",
+    "explica": "Chance de tropeçar com a carga máxima (multiplica TripChancePerSecond)."
+   },
+   {
+    "nome": "HeavyGetUpRate",
+    "valor": 0.7,
+    "grupo": "Carga",
+    "explica": "Velocidade da animação de levantar com a carga máxima (menor = demora mais)."
+   },
+   {
+    "nome": "RifleSprintRotationRate",
+    "valor": 540.0,
+    "grupo": "Mixamo",
+    "explica": "Giro (graus/s) correndo com o rifle: o sprint do Mixamo não tem pivô, então a virada é em arco."
+   },
+   {
+    "nome": "MaxStamina",
+    "valor": 100.0,
+    "grupo": "Folego",
+    "explica": ""
+   },
+   {
+    "nome": "SprintStaminaPerSecond",
+    "valor": 8.0,
+    "grupo": "Folego",
+    "explica": "Gasto por segundo correndo (sem carga). Andar e trotar não gastam."
+   },
+   {
+    "nome": "JogAimStaminaPerSecond",
+    "valor": 3.0,
+    "grupo": "Folego",
+    "explica": "Gasto por segundo trotando com a arma levantada (mirando). Andar mirando não gasta."
+   },
+   {
+    "nome": "MovingShotStaminaCost",
+    "valor": 0.5,
+    "grupo": "Folego",
+    "explica": "Gasto por tiro dado em movimento (andando ou trotando). Pouco: segurar o coice andando cansa devagar."
+   },
+   {
+    "nome": "StaminaRegenPerSecond",
+    "valor": 10.0,
+    "grupo": "Folego",
+    "explica": "Volta por segundo quando não está correndo."
+   },
+   {
+    "nome": "StaminaRegenDelay",
+    "valor": 1.0,
+    "grupo": "Folego",
+    "explica": "Espera depois de parar de correr antes de o fôlego voltar."
+   },
+   {
+    "nome": "SprintResumeFraction",
+    "valor": 0.3,
+    "grupo": "Folego",
+    "explica": "Sem fôlego ele só trota; volta a poder correr quando o fôlego passa desta fração (0 a 1)."
+   },
+   {
+    "nome": "TripChancePerSecond",
+    "valor": 0.006,
+    "grupo": "Tropeco",
+    "explica": "Chance por segundo de tropeçar correndo (sem carga). 0 = só por comando (pz.Tropecar)."
+   },
+   {
+    "nome": "TiredTripChanceScale",
+    "valor": 2.5,
+    "grupo": "Tropeco",
+    "explica": "Sem fôlego, a chance sobe até este múltiplo."
+   },
+   {
+    "nome": "LooseItemTripChance",
+    "valor": 0.12,
+    "grupo": "Tropeco",
+    "explica": "Correndo por cima de um item solto no chão: chance de tropeçar nele (uma vez por item)."
+   },
+   {
+    "nome": "StumbleAnimStart",
+    "valor": 0.0,
+    "grupo": "Tropeco",
+    "explica": "Correndo, a queda começa por esta animação de tropeçar e o corpo solto assume depois de StumbleSeconds."
+   },
+   {
+    "nome": "StumbleSeconds",
+    "valor": 0.34,
+    "grupo": "Tropeco",
+    "explica": ""
+   },
+   {
+    "nome": "StumblePlayRate",
+    "valor": 1.35,
+    "grupo": "Tropeco",
+    "explica": "Ritmo da animação de tropeçar (corrida é mais rápida que o clipe)."
+   },
+   {
+    "nome": "StumbleSpeedScale",
+    "valor": 0.6,
+    "grupo": "Tropeco",
+    "explica": "Quanto da velocidade sobra no meio do tropeço."
+   },
+   {
+    "nome": "GetUpTurnRate",
+    "valor": 300.0,
+    "grupo": "Tropeco",
+    "explica": "Depois de levantar, vira para onde o jogador anda nesta velocidade (graus/s) por GetUpTurnSeconds, sem salto."
+   },
+   {
+    "nome": "GetUpTurnSeconds",
+    "valor": 0.7,
+    "grupo": "Tropeco",
+    "explica": ""
+   },
+   {
+    "nome": "FallMuscleStrength",
+    "valor": 1200.0,
+    "grupo": "Tropeco",
+    "explica": "O corpo solto ainda segue a animação no começo (força das molas) e amolece até este tempo."
+   },
+   {
+    "nome": "FallMuscleSeconds",
+    "valor": 0.5,
+    "grupo": "Tropeco",
+    "explica": ""
+   },
+   {
+    "nome": "bSlingCatchesHeldRifle",
+    "valor": false,
+    "grupo": "Tropeco",
+    "explica": "Ligado, o rifle sacado volta para a bandoleira na queda. Desligado, cai como tudo que está na mão."
+   },
+   {
+    "nome": "DischargeChance",
+    "valor": 0.08,
+    "grupo": "Consequencias",
+    "explica": "Arma destravada na mão: chance de disparar ao bater no chão."
+   },
+   {
+    "nome": "SpillChance",
+    "valor": 0.1,
+    "grupo": "Consequencias",
+    "explica": "Chance de a mochila nas costas espalhar itens: nova e leve, mais quanto o gasto, a carga e o mal fechada somam."
+   },
+   {
+    "nome": "SpillFromWear",
+    "valor": 0.4,
+    "grupo": "Consequencias",
+    "explica": ""
+   },
+   {
+    "nome": "SpillFromLoad",
+    "valor": 0.2,
+    "grupo": "Consequencias",
+    "explica": ""
+   },
+   {
+    "nome": "SpillFromPoorlyClosed",
+    "valor": 0.4,
+    "grupo": "Consequencias",
+    "explica": ""
+   },
+   {
+    "nome": "SpillFraction",
+    "valor": [
+     0.35,
+     0.8
+    ],
+    "grupo": "Consequencias",
+    "explica": "Parte dos itens que sai: mochila fechada (X) e aberta nas mãos (Y). Sai pelo menos um."
+   },
+   {
+    "nome": "WearPerFall",
+    "valor": 0.05,
+    "grupo": "Consequencias",
+    "explica": "Gasto que cada queda soma à mochila."
+   },
+   {
+    "nome": "InjuryChance",
+    "valor": 0.25,
+    "grupo": "Consequencias",
+    "explica": "Chance de se machucar numa queda, e o que a corrida e a carga somam."
+   },
+   {
+    "nome": "InjuryFromSpeed",
+    "valor": 0.35,
+    "grupo": "Consequencias",
+    "explica": ""
+   },
+   {
+    "nome": "InjuryFromLoad",
+    "valor": 0.25,
+    "grupo": "Consequencias",
+    "explica": ""
+   },
+   {
+    "nome": "SprainShare",
+    "valor": 0.35,
+    "grupo": "Consequencias",
+    "explica": "Dos machucados, quantos são torção (o resto é ralado)."
+   },
+   {
+    "nome": "InjurySpeedScale",
+    "valor": [
+     0.9,
+     0.75
+    ],
+    "grupo": "Consequencias",
+    "explica": "Velocidade machucado: ralado (X) e torção (Y). Com torção também não corre."
+   },
+   {
+    "nome": "InjurySeconds",
+    "valor": [
+     20.0,
+     45.0
+    ],
+    "grupo": "Consequencias",
+    "explica": "Quanto dura: ralado (X) e torção (Y), em segundos."
+   },
+   {
+    "nome": "ImpactLevels",
+    "valor": [
+     0.4,
+     0.75
+    ],
+    "grupo": "Batida",
+    "explica": "Batida: parte da velocidade real que vai contra o obstáculo, em fração de SprintSpeed. Abaixo de X só encosta e para; de X a Y é média (tropeça em degrau e muro baixo; parede só empurra); de Y para cima é forte (também cai ao bater em parede, e a queda é mais dura). Com o Espaço segurado nunca cai."
+   },
+   {
+    "nome": "HardItemThrowScale",
+    "valor": 1.5,
+    "grupo": "Batida",
+    "explica": "Batida a toda velocidade: multiplica a distância dos itens que voam e o barulho, e soma à chance de se machucar."
+   },
+   {
+    "nome": "HardNoiseScale",
+    "valor": 1.6,
+    "grupo": "Batida",
+    "explica": ""
+   },
+   {
+    "nome": "HardInjuryBonus",
+    "valor": 0.25,
+    "grupo": "Batida",
+    "explica": ""
+   },
+   {
+    "nome": "TripMinSpeed",
+    "valor": 560.0,
+    "grupo": "Tropeco",
+    "explica": "Tropeços e batidas só acontecem na corrida rápida e a partir desta velocidade (cm/s); andando e no trote ele só encosta e para. Com peso, o limite cai junto com a corrida. Baixar deixa tropeçar mais cedo na arrancada."
+   },
+   {
+    "nome": "DroppedItemSpeed",
+    "valor": [
+     380.0,
+     560.0
+    ],
+    "grupo": "Tropeco",
+    "explica": "Velocidade (cm/s) com que o item da mão escapa, para a frente da queda: mínimo e máximo (sorteado)."
+   },
+   {
+    "nome": "DroppedItemUpSpeed",
+    "valor": 220.0,
+    "grupo": "Tropeco",
+    "explica": "Velocidade para cima do item que escapa (cm/s)."
+   },
+   {
+    "nome": "TripTorsoPush",
+    "valor": 250.0,
+    "grupo": "Tropeco",
+    "explica": "Empurrão no tronco para a frente e freio nos pés (mudança de velocidade, cm/s): faz cair de cara."
+   },
+   {
+    "nome": "TripFeetBrake",
+    "valor": 350.0,
+    "grupo": "Tropeco",
+    "explica": ""
+   },
+   {
+    "nome": "RagdollTime",
+    "valor": [
+     0.8,
+     3.0
+    ],
+    "grupo": "Tropeco",
+    "explica": "Tempo mínimo e máximo do corpo solto (ragdoll) antes de assentar no chão."
+   },
+   {
+    "nome": "TimeOnGround",
+    "valor": 0.6,
+    "grupo": "Tropeco",
+    "explica": "Tempo deitado depois de parar, antes de levantar (sem carga; com carga máxima ×1,8)."
+   },
+   {
+    "nome": "GetUpBlendTime",
+    "valor": 0.35,
+    "grupo": "Tropeco",
+    "explica": "Mistura do corpo solto para a animação de levantar."
+   },
+   {
+    "nome": "FallNoiseRadius",
+    "valor": 1200.0,
+    "grupo": "Tropeco",
+    "explica": "Barulho da queda: raio em que os zumbis escutam (cm). 0 = sem barulho."
+   }
+  ],
+  "LookTurnComponent": [
+   {
+    "nome": "Rate",
+    "valor": 1.0,
+    "grupo": "",
+    "explica": "Um passo de giro no lugar: o dono escolhe, o servidor repete e as outras telas mostram."
+   },
+   {
+    "nome": "StartYaw",
+    "valor": 0.0,
+    "grupo": "",
+    "explica": "Para onde o corpo apontava ao começar e quanto vira (graus)."
+   },
+   {
+    "nome": "StepYaw",
+    "valor": 0.0,
+    "grupo": "",
+    "explica": ""
+   }
+  ],
+  "LyraAnimInstance": [
+   {
+    "nome": "PistolSupportAlpha",
+    "valor": 0.0,
+    "grupo": "Suporte",
+    "explica": ""
+   },
+   {
+    "nome": "PistolSupportContactOffset",
+    "valor": [
+     2.5,
+     1.0,
+     0.0
+    ],
+    "grupo": "Suporte",
+    "explica": "Referência inicial de contato da palma, em cm, ao lado esquerdo do cabo, à frente e acima. Ajustar no Laboratório com a malha final, não pela distância do pulso ao cabo."
+   },
+   {
+    "nome": "GroundDistance",
+    "valor": -1.0,
+    "grupo": "Character State Data",
+    "explica": "Distância dos pés ao chão (cm) quando no ar; usada pelo pouso do Lyra. -1 sem chão por perto."
+   },
+   {
+    "nome": "GroundTraceDistance",
+    "valor": 100000.0,
+    "grupo": "Character State Data",
+    "explica": "Até onde procura o chão abaixo dos pés (cm)."
+   },
+   {
+    "nome": "FiringPoseHoldSeconds",
+    "valor": 0.5,
+    "grupo": "PZ",
+    "explica": "Quanto tempo o corpo segura a pose de tiro do Lyra (GameplayTag_IsFiring) depois de cada disparo."
+   }
+  ],
+  "StumbleComponent": [
+   {
+    "nome": "bOnly",
+    "valor": false,
+    "grupo": "",
+    "explica": "Só se desequilibra, sem cair."
+   },
+   {
+    "nome": "Lift",
+    "valor": 0.0,
+    "grupo": "",
+    "explica": "Clipe de levantar (posição na lista do Data Asset)."
+   },
+   {
+    "nome": "Torso",
+    "valor": 0.0,
+    "grupo": "",
+    "explica": ""
+   },
+   {
+    "nome": "Hardness",
+    "valor": 0.0,
+    "grupo": "",
+    "explica": ""
+   },
+   {
+    "nome": "Yaw",
+    "valor": 0.0,
+    "grupo": "",
+    "explica": "Onde e para onde ele se levanta."
+   },
+   {
+    "nome": "Seconds",
+    "valor": 0.0,
+    "grupo": "",
+    "explica": ""
+   }
+  ],
+  "TraversalComponent": [
+   {
+    "nome": "StartAt",
+    "valor": 0.0,
+    "grupo": "",
+    "explica": "Vão: velocidade do salto."
+   },
+   {
+    "nome": "Rate",
+    "valor": 1.0,
+    "grupo": "",
+    "explica": ""
+   },
+   {
+    "nome": "DetectDistance",
+    "valor": 75.0,
+    "grupo": "Traversal",
+    "explica": "Procura o obstáculo até esta distância à frente da cápsula (cm)."
+   },
+   {
+    "nome": "ReachTime",
+    "valor": 0.35,
+    "grupo": "Traversal",
+    "explica": "Alcance pela velocidade: com mais pressa procura até velocidade × este tempo (correndo 700 cm/s → 245 cm)."
+   },
+   {
+    "nome": "MinHeight",
+    "valor": 0.0,
+    "grupo": "Traversal",
+    "explica": "Altura mínima do obstáculo a partir do pé. Abaixo disso é degrau: anda normal. 0 = usa o MaxStepHeight."
+   },
+   {
+    "nome": "MaxHeight",
+    "valor": 125.0,
+    "grupo": "Traversal",
+    "explica": "Altura máxima que dá para passar por cima (as animações são de 1 m)."
+   },
+   {
+    "nome": "MaxDepth",
+    "valor": 90.0,
+    "grupo": "Traversal",
+    "explica": "Profundidade máxima do tampo (da borda da frente à de trás)."
+   },
+   {
+    "nome": "ClearanceAbove",
+    "valor": 90.0,
+    "grupo": "Traversal",
+    "explica": "Espaço livre exigido acima do tampo para o corpo passar."
+   },
+   {
+    "nome": "MaxLandingHeightDelta",
+    "valor": 45.0,
+    "grupo": "Traversal",
+    "explica": "O chão do outro lado pode estar até esta diferença de altura do chão de partida."
+   },
+   {
+    "nome": "TopTolerance",
+    "valor": 15.0,
+    "grupo": "Traversal",
+    "explica": "O tampo não precisa ser plano, mas não pode variar mais que isto."
+   },
+   {
+    "nome": "WalkAnimSpeed",
+    "valor": 100.0,
+    "grupo": "Traversal",
+    "explica": "Velocidade (cm/s) a partir da qual usa a animação andando / correndo."
+   },
+   {
+    "nome": "RunAnimSpeed",
+    "valor": 400.0,
+    "grupo": "Traversal",
+    "explica": ""
+   },
+   {
+    "nome": "MantleMaxHeight",
+    "valor": 150.0,
+    "grupo": "Traversal|Escalar",
+    "explica": "Subir em cima de tampo largo (caixa, contêiner, mesa funda) até esta altura; a animação é de 1 m."
+   },
+   {
+    "nome": "ClimbMaxHeight",
+    "valor": 260.0,
+    "grupo": "Traversal|Escalar",
+    "explica": "Escalar até esta altura (a animação é de 2,5 m; em pé ele alcança ~2,2 m e com impulso ~2,6 m)."
+   },
+   {
+    "nome": "MaxDropBelowStart",
+    "valor": 60.0,
+    "grupo": "Traversal|Escalar",
+    "explica": "Muro fino escalado: o chão do outro lado pode estar até isto abaixo do chão de partida."
+   },
+   {
+    "nome": "bClimbNeedsFreeHands",
+    "valor": true,
+    "grupo": "Traversal|Escalar",
+    "explica": "Acima de MaxHeight (escalar) as duas mãos precisam estar livres."
+   },
+   {
+    "nome": "MantleStaminaCost",
+    "valor": 6.0,
+    "grupo": "Traversal|Escalar",
+    "explica": ""
+   },
+   {
+    "nome": "ClimbStaminaCost",
+    "valor": 15.0,
+    "grupo": "Traversal|Escalar",
+    "explica": ""
+   },
+   {
+    "nome": "HeavyClimbRate",
+    "valor": 0.75,
+    "grupo": "Traversal|Escalar",
+    "explica": "Ritmo da animação de escalar com a carga máxima."
+   },
+   {
+    "nome": "MantleSettleTime",
+    "valor": 0.6,
+    "grupo": "Traversal|Escalar",
+    "explica": "Depois de subir em cima, segura a animação este tempo além do encaixe na borda e volta para a locomoção."
+   },
+   {
+    "nome": "HopDelay",
+    "valor": 0.1,
+    "grupo": "Traversal|Escalar",
+    "explica": "Muro fino: depois de chegar agachado em cima, espera isto (s) e pula para o outro lado com esta velocidade."
+   },
+   {
+    "nome": "HopForwardSpeed",
+    "valor": 260.0,
+    "grupo": "Traversal|Escalar",
+    "explica": ""
+   },
+   {
+    "nome": "HopUpSpeed",
+    "valor": 160.0,
+    "grupo": "Traversal|Escalar",
+    "explica": ""
+   },
+   {
+    "nome": "HopBlendTime",
+    "valor": 0.25,
+    "grupo": "Traversal|Escalar",
+    "explica": ""
+   },
+   {
+    "nome": "GapMinDistance",
+    "valor": 40.0,
+    "grupo": "Traversal|Vao",
+    "explica": "Abaixo disso não é vão (a cápsula passa andando)."
+   },
+   {
+    "nome": "GapMaxDrop",
+    "valor": 150.0,
+    "grupo": "Traversal|Vao",
+    "explica": "O chão do outro lado pode estar até isto abaixo do chão de partida."
+   },
+   {
+    "nome": "GapTakeoffTime",
+    "valor": 0.08,
+    "grupo": "Traversal|Vao",
+    "explica": "Salta quando a borda está a até raio + velocidade × isto (impulso na beirada)."
+   },
+   {
+    "nome": "GapMinForwardSpeed",
+    "valor": 300.0,
+    "grupo": "Traversal|Vao",
+    "explica": "Velocidade mínima à frente no salto e máxima para cima."
+   },
+   {
+    "nome": "GapMaxUpSpeed",
+    "valor": 560.0,
+    "grupo": "Traversal|Vao",
+    "explica": ""
+   },
+   {
+    "nome": "GapStaminaCost",
+    "valor": 6.0,
+    "grupo": "Traversal|Vao",
+    "explica": ""
+   },
+   {
+    "nome": "SettleTime",
+    "valor": 0.3,
+    "grupo": "Traversal",
+    "explica": "Depois do fim do alinhamento com o chão de chegada, segura a animação mais este tempo e mistura para a locomoção."
+   },
+   {
+    "nome": "BlendOutTime",
+    "valor": 0.25,
+    "grupo": "Traversal",
+    "explica": ""
+   }
+  ],
+  "TurnSettings": [
+   {
+    "nome": "HeadOnlyAngle",
+    "valor": 25.0,
+    "grupo": "Faixas",
+    "explica": "Até este ângulo (graus) só a cabeça segue o cursor."
+   },
+   {
+    "nome": "TorsoMaxAngle",
+    "valor": 70.0,
+    "grupo": "Faixas",
+    "explica": "Até este ângulo a cabeça + o tronco acompanham; passou disso, o corpo gira."
+   },
+   {
+    "nome": "Turn180Threshold",
+    "valor": 135.0,
+    "grupo": "Giro",
+    "explica": "Acima deste ângulo o giro usa a animação de 180°; abaixo, a de 90°."
+   },
+   {
+    "nome": "TurnStartDelay",
+    "valor": 0.12,
+    "grupo": "Giro",
+    "explica": "Tempo que o cursor precisa ficar além do limite antes do giro começar (evita girar por um tremor)."
+   },
+   {
+    "nome": "TurnPlayRate",
+    "valor": 1.4,
+    "grupo": "Giro",
+    "explica": "Velocidade da animação de giro (1 = como foi capturada). Depois vai depender de peso e arma."
+   },
+   {
+    "nome": "RifleTurnThreshold",
+    "valor": 45.0,
+    "grupo": "Rifle",
+    "explica": "Rifle mirando: gira já a partir deste ângulo, em passos que emendam (graus)."
+   },
+   {
+    "nome": "RifleTurnStepMax",
+    "valor": 110.0,
+    "grupo": "Rifle",
+    "explica": "Quanto um passo de giro pode virar (graus); acima disso emenda outro."
+   },
+   {
+    "nome": "RifleTurnChainAt",
+    "valor": 0.6,
+    "grupo": "Rifle",
+    "explica": "Parte do passo (0 a 1) a partir da qual o seguinte já pode começar."
+   },
+   {
+    "nome": "RifleTurnBlendIn",
+    "valor": 0.3,
+    "grupo": "Rifle",
+    "explica": "Rifle: tempo (s) para o passo de giro entrar; curto demais o corpo sobe de repente."
+   },
+   {
+    "nome": "RifleLowTurnRate",
+    "valor": 0.85,
+    "grupo": "Rifle",
+    "explica": "Arma descansada: ritmo do giro, em relação ao sem arma."
+   },
+   {
+    "nome": "CrouchTurnRate",
+    "valor": 220.0,
+    "grupo": "Giro",
+    "explica": "Agachado: velocidade do giro parado (graus/s); não usa os passos de corpo em pé."
+   },
+   {
+    "nome": "MovingSpeedThreshold",
+    "valor": 10.0,
+    "grupo": "Giro",
+    "explica": "Acima desta velocidade (cm/s) o personagem está andando e não gira no lugar."
+   },
+   {
+    "nome": "LookStiffness",
+    "valor": 90.0,
+    "grupo": "Suavização",
+    "explica": "Mola da cabeça e do tronco: rigidez (mais alto = segue mais rápido)."
+   },
+   {
+    "nome": "LookDamping",
+    "valor": 1.0,
+    "grupo": "Suavização",
+    "explica": "Amortecimento da mola (1 = sem balanço, menor = balança um pouco)."
+   },
+   {
+    "nome": "NeckShare",
+    "valor": 0.4,
+    "grupo": "Suavização",
+    "explica": "Parte da virada da cabeça feita pelo pescoço (o resto vai no osso da cabeça)."
+   }
+  ],
+  "WorldItem": [
+   {
+    "nome": "AmmoInMag",
+    "valor": -1.0,
+    "grupo": "Item",
+    "explica": "Balas no carregador (arma de fogo). -1 = cheio, conta a partir do primeiro tiro."
+   },
+   {
+    "nome": "bSafetyOff",
+    "valor": false,
+    "grupo": "Item",
+    "explica": "Arma destravada: foi erguida para mirar desde que saiu do coldre ou da bandoleira. Guardar trava de novo."
+   },
+   {
+    "nome": "Wear",
+    "valor": 0.0,
+    "grupo": "Mochila",
+    "explica": "Mochila gasta: 0 = nova, 1 = quase rasgando. Cada queda gasta um pouco."
+   },
+   {
+    "nome": "bPoorlyClosed",
+    "valor": false,
+    "grupo": "Mochila",
+    "explica": "Ficou mal fechada (gesto cortado no meio). Fechar direito resolve."
+   },
+   {
+    "nome": "InsideKg",
+    "valor": 0.0,
+    "grupo": "Item",
+    "explica": "Peso do que há dentro, para quem não vê o conteúdo."
+   },
+   {
+    "nome": "bBroken",
+    "valor": false,
+    "grupo": "Item",
+    "explica": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "nota": "Cada zumbi nasce com um tipo, que só muda o movimento. Os clipes são sugestão com o material desta pasta: no jogo da Unreal parte deles vem de pacotes que não podem sair de lá.",
+ "regras": {
+  "corre": false,
+  "morre": "só com tiro na cabeça, na hora, corpo mole, sem animação",
+  "ao_chegar": "para a 2,1 m, ergue os braços 1 s e então agarra",
+  "morde_a_cada_s": 3,
+  "visao_cm": 1500,
+  "visao_meio_angulo_graus": 65,
+  "sente_de_perto_cm": 180,
+  "perde_de_vista_s": 6,
+  "parede_abafa_o_som": 0.5,
+  "pula_cerca_entre_cm": [
+   35,
+   150
+  ]
+ },
+ "barulho_cm": {
+  "agachado": 100,
+  "agachado_rapido": 220,
+  "andar": 350,
+  "trote": 900,
+  "corrida": 1500,
+  "tiro": 4000,
+  "bater_em_porta": 1500
+ },
+ "tipos": [
+  {
+   "id": 1,
+   "nome": "Arrastado",
+   "vagar_cm_s": 52,
+   "perseguir_cm_s": 70,
+   "parado": "Z_Parado_3",
+   "de_vez_em_quando": "Z_Parado_Coca",
+   "percebe": "Z_Percebe",
+   "golpe": "Z_Golpe",
+   "leva_tiro": "Z_Leva_Tiro",
+   "cai_costas": "Z_Cai_de_Costas",
+   "cai_brucos": "Z_Cai_de_Brucos",
+   "levanta_costas": "Z_Levanta_2",
+   "levanta_brucos": "Z_Levanta_3"
+  },
+  {
+   "id": 2,
+   "nome": "Clássico",
+   "vagar_cm_s": 51,
+   "perseguir_cm_s": 70,
+   "parado": "Z_Parado_1",
+   "de_vez_em_quando": "Z_Parado_2",
+   "percebe": "Z_Grita",
+   "golpe": "Z_Golpe",
+   "leva_tiro": "Z_Leva_Tiro",
+   "cai_costas": "Z_Tropeca_e_Cai",
+   "cai_brucos": "Z_Cai_de_Brucos",
+   "levanta_costas": "Z_Levanta_1",
+   "levanta_brucos": "Z_Levanta_3"
+  },
+  {
+   "id": 3,
+   "nome": "Curvado",
+   "vagar_cm_s": 52,
+   "perseguir_cm_s": 106,
+   "parado": "Z_Parado_2",
+   "de_vez_em_quando": "Z_Parado_Coca",
+   "percebe": "Z_Percebe_2",
+   "golpe": "Z_Golpe_2",
+   "leva_tiro": "Z_Leva_Tiro_2",
+   "cai_costas": "Z_Tropeca_e_Cai",
+   "cai_brucos": "Z_Cai_de_Brucos",
+   "levanta_costas": "Z_Levanta_1",
+   "levanta_brucos": "Z_Levanta_3"
+  },
+  {
+   "id": 4,
+   "nome": "Agitado",
+   "vagar_cm_s": 51,
+   "perseguir_cm_s": 121,
+   "parado": "Z_Parado_5",
+   "de_vez_em_quando": "Z_Agoniza (um trecho)",
+   "percebe": "Z_Grita",
+   "golpe": "Z_Soco",
+   "leva_tiro": "Z_Leva_Tiro_2",
+   "cai_costas": "Z_Tropeca_e_Cai",
+   "cai_brucos": "Z_Cai_de_Brucos",
+   "levanta_costas": "Z_Levanta_1",
+   "levanta_brucos": "Z_Levanta_3"
+  },
+  {
+   "id": 5,
+   "nome": "Quebrado",
+   "vagar_cm_s": 51,
+   "perseguir_cm_s": 65,
+   "parado": "Z_Parado_Coca",
+   "de_vez_em_quando": "Z_Parado_4",
+   "percebe": "Z_Agoniza (um trecho)",
+   "golpe": "Z_Soco_2",
+   "leva_tiro": "Z_Leva_Tiro_2",
+   "cai_costas": "Z_Cai_de_Costas",
+   "cai_brucos": "Z_Cai_de_Brucos",
+   "levanta_costas": "Z_Levanta_2",
+   "levanta_brucos": "Z_Levanta_3"
+  }
+ ],
+ "andar": "Falta um andar bom. Os Z_Anda_provisorio foram reprovados pelo Kalebe. Baixar outros andares de zumbi no Mixamo e mostrar a ele.",
+ "comer": [
+  "Z_Come_no_Chao",
+  "Z_Come_no_Chao_2"
+ ],
+ "rastejar": "Z_Rasteja",
+ "multidao": {
+  "passar_por_1": 0.75,
+  "passar_por_2": 0.55,
+  "passar_por_3_ou_mais": 0.1,
+  "explica": "fração da velocidade do jogador; correndo rápido vira trombada: 1 zumbi cambaleia (40% cai), 2 ou mais param o jogador (25% ele cai)"
+ },
+ "agarrao_na_perna": {
+  "segundos_ate_morder": 2,
+  "de_novo_a_cada_s": 3,
+  "anda_preso_cm_s": 35,
+  "solta": "E chuta",
+  "mordido": "manca a 0,6 da velocidade até tratar"
+ },
+ "populacao": {
+  "renasce": false,
+  "semente": 28071993,
+  "dia_do_jogo_min": 60,
+  "solitarios": 0.35,
+  "grupo": [
+   4,
+   20
+  ],
+  "migra_a_cada_h": 12,
+  "parte_que_migra": 0.12,
+  "horda_de_rota": [
+   20,
+   60
+  ],
+  "barulho_vale_h": 6,
+  "cresce": "1,5 vez até o dia 28",
+  "nao_nasce_perto_m": 120,
+  "chegam_pela_borda": [
+   3,
+   6
+  ],
+  "arquivo": "mapa_irvington/populacao.json"
+ }
+}

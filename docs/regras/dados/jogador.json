@@ -1,0 +1,69 @@
+{
+ "nota": "cm, s e graus. Lista completa com explicação em ajustes_do_jogo.json",
+ "altura_cm": 180,
+ "velocidade_cm_s": {
+  "agachado": 225,
+  "agachado_rapido": 300,
+  "andar": 200,
+  "trote": 500,
+  "corrida": 700
+ },
+ "aviso_agachado": "225 e 300 estão assim no código, embora 225 seja mais que andar em pé (200). Vale conferir com o Kalebe",
+ "embalo_da_corrida_s": 1.2,
+ "folego": {
+  "total": 100,
+  "gasta_por_s": 8,
+  "volta_por_s": 10,
+  "espera_para_voltar_s": 1,
+  "precisa_para_correr": 30
+ },
+ "carga": {
+  "leve_ate_kg": 8,
+  "maxima_kg": 30,
+  "no_maximo": {
+   "velocidade": 0.7,
+   "giro_mirando": 0.5,
+   "gasto_de_folego": 2.5,
+   "tropeco": 3
+  }
+ },
+ "giro_sem_arma": {
+  "cabeca_ate": 25,
+  "tronco_ate": 70,
+  "corpo_vira_em": 135
+ },
+ "tropeco": {
+  "chance_por_s": 0.006,
+  "so_acima_de_cm_s": 560
+ },
+ "vida": {
+  "total": 100,
+  "mordida": 20,
+  "sangra_por_s": 0.5,
+  "sangra_por_segundos": 20,
+  "anda_ferido_abaixo_de": 45,
+  "desmaia_abaixo_de": 15,
+  "desmaio_s": 12,
+  "acorda_com": 28,
+  "segundo_desmaio": "morre",
+  "zumbi_em_cima_do_desmaiado": "1,5 s a até 130 cm mata"
+ },
+ "curativo": "4 partes: 2 braços e 2 pernas; perna mordida faz mancar até tratar",
+ "porta": {
+  "vida_interna": 60,
+  "vida_da_rua": 120,
+  "golpe_do_zumbi": 10,
+  "zumbi_bate_a_cada_s": 1.4,
+  "abre_graus": 95,
+  "velocidade_graus_s": 200,
+  "mao_na_macaneta_s": 0.28,
+  "macaneta_cm": 111,
+  "regra": "abre para um lado só, ninguém atravessa; entreaberta, ele empurra a folha sem parar de andar"
+ },
+ "camera": {
+  "corta_paredes_da_frente_na_altura_cm": 35,
+  "transicao_s": 0.2,
+  "comodo_nao_visto_brilho": 0.3,
+  "fora": "vista de cima inclinada, que gira em volta do boneco"
+ }
+}

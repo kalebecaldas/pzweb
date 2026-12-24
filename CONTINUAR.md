@@ -1,11 +1,18 @@
 # Continuar o Project Zombie web
 Atualizado em 23/12/2026, 20:42. Escrito para outra IA que nunca viu o projeto. Fale com o Kalebe em português simples e curto; ele não é programador e quer ver cada entrega na tela.
 
+## Comece por aqui
+- Regras do dono: [LEIA_PRIMEIRO](docs/regras/LEIA_PRIMEIRO.md) manda em tudo; depois `docs/regras/dados/`, depois os outros .md de `docs/regras/`.
+- Telas: [ligar_telas](docs/ligar_telas.md). Zumbis: [ligar_zumbis](docs/ligar_zumbis.md).
+- Para rodar basta Python: `python ferramentas/servidor.py 5173`. Não há Node nem compilação. Precisa de internet (three.js e letras vêm de CDN).
+- **Não foi repetido depois do virar parado e das poças:** porta, zumbi e mochila. Teste isso primeiro.
+- **Fora do Git:** os zips e FBX do Mixamo (Locomotion Pack, Rifle 8-Way, Pistol/Handgun, Slim Shooter e 3_MIXAMO_BRUTO) e o pacote 2_VERSAO_WEB. O jogo roda sem eles, porque o que usa já está convertido em `recursos/`. Para acrescentar animação: baixe no Mixamo em FBX Binary, sem pele, 30 quadros, e use `python ferramentas/acrescentar_fbx.py NOME=arquivo.fbx`.
+
 ## O jogo
 Sobrevivência zumbi pesada em 3D no navegador, vista de cima, realista, inspirada em Project Zomboid. Cidade real: Irvington, Kentucky, escala 1:1. "Você não luta contra a horda, você sobrevive ao peso dela." Nada aparece do nada: todo item sai de um lugar real, com gesto e tempo. As mãos são um recurso. O mundo não para com a mochila aberta.
 
 ## Regras do dono (resumo)
-Originais, **só leitura**: `C:\Users\Desktop\Downloads\CLAUDE PC IAAM\` (`1_LEIA_PRIMEIRO.md`, `2_MEMORIA_DO_PROJETO.md`, `2_VERSAO_WEB.zip`; dentro do zip, `LEIA_PRIMEIRO.md` manda em tudo, depois `dados/`, depois `regras/`). O que está marcado [D] ou [K] é decisão dele e não muda sem perguntar.
+Cópia das regras em [docs/regras](docs/regras/LEIA_PRIMEIRO.md), com os números em `docs/regras/dados/`. Originais no PC, **só leitura**: `C:\Users\Desktop\Downloads\CLAUDE PC IAAM\` (`1_LEIA_PRIMEIRO.md`, `2_MEMORIA_DO_PROJETO.md`, `2_VERSAO_WEB.zip`; dentro do zip, `LEIA_PRIMEIRO.md` manda em tudo, depois `dados/`, depois `regras/`). O que está marcado [D] ou [K] é decisão dele e não muda sem perguntar.
 - Andar 2 m/s, trote 5, corrida 7; agachado 2,25 ou 3. Fôlego 100. Tropeço só na corrida; Espaço segura.
 - Item cabe por comprimento, peso e volume. 4 bolsos. Arma longa não vai em bolsa.
 - Zumbi nunca corre, só morre com tiro na cabeça, ergue os braços 1 s antes de agarrar, morde a cada 3 s. Na perna: 2 s, depois 3 s.
@@ -21,7 +28,7 @@ Na pasta do projeto: `python ferramentas/servidor.py 5173` e abra http://localho
 - Teclas: WASD, Shift (ritmo), Ctrl ou C (agachar), Espaço (pular/firmar), E, segurar E (bolsa de lado), Q guarda, G larga, B tira a mochila, V coldre, 1/2/3 armas, R, T, X, F lanterna, M mapa, Tab, Z/setas/botão do meio (câmera), Esc, F9/F10.
 
 ## Jogar em outro aparelho da casa
-Dois cliques em `Ligar jogo na rede de casa.bat`; fechar a janela desliga. Endereço em 23/12/2026: http://192.168.0.3:8080 (IP fixo na placa do PC). Usa `ferramentas/servidor_rede.py`: só GET e HEAD, só a página, `src` e `recursos`, só para a sub-rede da casa. Não abra porta no roteador. O aparelho precisa de internet (three.js e letras vêm de um CDN) e de teclado e mouse: **não há controle por toque**. Falta testar de outro aparelho. O jogo salvo fica em cada navegador, não passa de um aparelho para outro.
+Dois cliques em `Ligar jogo na rede de casa.bat`; fechar a janela desliga. Endereço em 23/12/2026: o que a janela preta mostrar ao ligar. Usa `ferramentas/servidor_rede.py`: só GET e HEAD, só a página, `src` e `recursos`, só para a sub-rede da casa. Não abra porta no roteador. O aparelho precisa de internet (three.js e letras vêm de um CDN) e de teclado e mouse: **não há controle por toque**. Falta testar de outro aparelho. O jogo salvo fica em cada navegador, não passa de um aparelho para outro.
 
 ## Arquivos de src
 - `main.js` carrega tudo e roda os quadros. `jogo.js` é o objeto J, que liga todas as partes, câmera, tiro, salvar. `entrada.js` é teclado e mouse.

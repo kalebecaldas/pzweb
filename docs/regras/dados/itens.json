@@ -1,0 +1,297 @@
+{
+ "nota": "null = o jogo não usa ou eu não confirmei o número: escolha um valor real. Medidas e pesos do jogo em 23/12/2026.",
+ "bolsos": 4,
+ "alcance_cm": 160,
+ "interrompe_a_acao_acima_de_cm_s": 260,
+ "encher_segundos_por_bala": 0.9,
+ "cabe_na_bolsa": "confere nesta ordem: comprimento, peso, volume",
+ "itens": [
+  {
+   "id": "Caixa_9mm",
+   "nome": "Caixa de balas 9 mm",
+   "peso_kg": 0.03,
+   "volume_l": 0.3,
+   "comprimento_cm": 11.6,
+   "cabe_no_bolso": true,
+   "modelo": "modelos/objetos/Caixa_9mm.glb",
+   "tipo": "municao",
+   "balas": 50,
+   "peso_por_bala_kg": 0.012,
+   "peso_e": "da caixa vazia"
+  },
+  {
+   "id": "Caixa_556",
+   "nome": "Caixa de balas 5,56",
+   "peso_kg": 0.03,
+   "volume_l": 0.3,
+   "comprimento_cm": 11.6,
+   "cabe_no_bolso": true,
+   "modelo": "modelos/objetos/Caixa_556.glb",
+   "tipo": "municao",
+   "balas": 30,
+   "peso_por_bala_kg": 0.012,
+   "peso_e": "da caixa vazia"
+  },
+  {
+   "id": "Pente_Pistola",
+   "nome": "Carregador da pistola",
+   "peso_kg": 0.08,
+   "volume_l": 0.1,
+   "comprimento_cm": 12,
+   "cabe_no_bolso": true,
+   "modelo": "modelos/objetos/Pente_Pistola.glb",
+   "tipo": "carregador",
+   "capacidade": 15,
+   "usa": "Caixa_9mm"
+  },
+  {
+   "id": "Pente_Rifle",
+   "nome": "Carregador do rifle",
+   "peso_kg": 0.12,
+   "volume_l": 0.3,
+   "comprimento_cm": 20,
+   "cabe_no_bolso": true,
+   "modelo": "modelos/objetos/Pente_Rifle.glb",
+   "tipo": "carregador",
+   "capacidade": 30,
+   "usa": "Caixa_556"
+  },
+  {
+   "id": "Bandagem",
+   "nome": "Bandagem",
+   "peso_kg": 0.05,
+   "volume_l": 0.2,
+   "comprimento_cm": 10,
+   "cabe_no_bolso": true,
+   "modelo": "modelos/objetos/Bandagem.glb",
+   "tipo": "curativo",
+   "segundos_de_uso": 3.8
+  },
+  {
+   "id": "Kit_Medico",
+   "nome": "Kit médico",
+   "peso_kg": 0.9,
+   "volume_l": 3,
+   "comprimento_cm": 30,
+   "cabe_no_bolso": false,
+   "modelo": null,
+   "tipo": "curativo"
+  },
+  {
+   "id": "Remedio",
+   "nome": "Remédio",
+   "peso_kg": 0.05,
+   "volume_l": 0.1,
+   "comprimento_cm": 8,
+   "cabe_no_bolso": true,
+   "modelo": null
+  },
+  {
+   "id": "Cantil",
+   "nome": "Cantil",
+   "peso_kg": 1.1,
+   "volume_l": 1.3,
+   "comprimento_cm": 20,
+   "cabe_no_bolso": false,
+   "modelo": null
+  },
+  {
+   "id": "Lanterna",
+   "nome": "Lanterna",
+   "peso_kg": 0.3,
+   "volume_l": 0.3,
+   "comprimento_cm": 19,
+   "cabe_no_bolso": true,
+   "modelo": null
+  },
+  {
+   "id": "Faca",
+   "nome": "Faca",
+   "peso_kg": 0.3,
+   "volume_l": 0.3,
+   "comprimento_cm": 30,
+   "cabe_no_bolso": false,
+   "modelo": null
+  },
+  {
+   "id": "Fita",
+   "nome": "Fita adesiva",
+   "peso_kg": 0.3,
+   "volume_l": 0.5,
+   "comprimento_cm": 11,
+   "cabe_no_bolso": false,
+   "modelo": null
+  },
+  {
+   "id": "Martelo",
+   "nome": "Martelo",
+   "peso_kg": 0.7,
+   "volume_l": 0.8,
+   "comprimento_cm": null,
+   "cabe_no_bolso": false,
+   "modelo": null
+  },
+  {
+   "id": "Corda",
+   "nome": "Corda",
+   "peso_kg": 1.2,
+   "volume_l": 3,
+   "comprimento_cm": 35,
+   "cabe_no_bolso": false,
+   "modelo": null
+  },
+  {
+   "id": "Isqueiro",
+   "nome": "Isqueiro",
+   "peso_kg": 0.06,
+   "volume_l": 0.03,
+   "comprimento_cm": 6,
+   "cabe_no_bolso": true,
+   "modelo": null
+  },
+  {
+   "id": "Lata_Sopa",
+   "nome": "Lata de sopa",
+   "peso_kg": 0.4,
+   "volume_l": 0.4,
+   "comprimento_cm": 11,
+   "cabe_no_bolso": false,
+   "modelo": null,
+   "tipo": "comida"
+  },
+  {
+   "id": "Garrafa",
+   "nome": "Garrafa",
+   "peso_kg": null,
+   "volume_l": null,
+   "comprimento_cm": 28,
+   "cabe_no_bolso": false,
+   "modelo": null
+  },
+  {
+   "id": "Pote",
+   "nome": "Pote",
+   "peso_kg": null,
+   "volume_l": null,
+   "comprimento_cm": 12,
+   "cabe_no_bolso": false,
+   "modelo": null
+  },
+  {
+   "id": "Lata",
+   "nome": "Lata",
+   "peso_kg": null,
+   "volume_l": null,
+   "comprimento_cm": 11,
+   "cabe_no_bolso": false,
+   "modelo": null
+  },
+  {
+   "id": "Maca",
+   "nome": "Maçã",
+   "peso_kg": null,
+   "volume_l": null,
+   "comprimento_cm": 8,
+   "cabe_no_bolso": true,
+   "modelo": null,
+   "tipo": "comida"
+  },
+  {
+   "id": "Pao",
+   "nome": "Pão",
+   "peso_kg": null,
+   "volume_l": null,
+   "comprimento_cm": 25,
+   "cabe_no_bolso": false,
+   "modelo": null,
+   "tipo": "comida"
+  },
+  {
+   "id": "Coldre",
+   "nome": "Coldre de coxa",
+   "peso_kg": null,
+   "volume_l": null,
+   "comprimento_cm": 25,
+   "cabe_no_bolso": false,
+   "modelo": null,
+   "tipo": "vestir",
+   "tecla": "V",
+   "lugar": "coxa direita"
+  },
+  {
+   "id": "Pistola",
+   "nome": "Pistola 9 mm",
+   "peso_kg": null,
+   "volume_l": null,
+   "comprimento_cm": 20,
+   "cabe_no_bolso": false,
+   "modelo": null,
+   "tipo": "arma",
+   "carregador": "Pente_Pistola",
+   "lugar": "coldre; sem coldre fica na mão",
+   "tecla": "1"
+  },
+  {
+   "id": "Rifle",
+   "nome": "Rifle 5,56",
+   "peso_kg": null,
+   "volume_l": null,
+   "comprimento_cm": 85,
+   "cabe_no_bolso": false,
+   "modelo": null,
+   "tipo": "arma longa",
+   "carregador": "Pente_Rifle",
+   "lugar": "bandoleira no peito; o segundo vai nas costas",
+   "tecla": "2; 3 troca",
+   "obs": "não cabe em mochila"
+  },
+  {
+   "id": "Marreta",
+   "nome": "Marreta",
+   "peso_kg": null,
+   "volume_l": null,
+   "comprimento_cm": 91.5,
+   "cabe_no_bolso": false,
+   "modelo": "modelos/objetos/Marreta.glb",
+   "tipo": "ferramenta",
+   "obs": "ainda não é item no jogo; animações aprovadas"
+  },
+  {
+   "id": "Mochila_5",
+   "nome": "Bolsa pequena",
+   "peso_kg": null,
+   "volume_l": null,
+   "comprimento_cm": null,
+   "cabe_no_bolso": false,
+   "modelo": null,
+   "tipo": "bolsa",
+   "leva_kg": 5,
+   "leva_l": 10
+  },
+  {
+   "id": "Mochila",
+   "nome": "Mochila média",
+   "peso_kg": null,
+   "volume_l": null,
+   "comprimento_cm": 50,
+   "cabe_no_bolso": false,
+   "modelo": null,
+   "tipo": "bolsa",
+   "leva_kg": 15,
+   "leva_l": 25,
+   "maior_item_cm": 55
+  },
+  {
+   "id": "Mochila_30",
+   "nome": "Mochila grande",
+   "peso_kg": null,
+   "volume_l": null,
+   "comprimento_cm": null,
+   "cabe_no_bolso": false,
+   "modelo": null,
+   "tipo": "bolsa",
+   "leva_kg": 30,
+   "leva_l": 55
+  }
+ ]
+}
