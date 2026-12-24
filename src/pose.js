@@ -77,6 +77,14 @@ export class Corpo {
     this.guardarPose();
   }
   guardarPose() { if (!this.ultR) { this.ultR = new Float64Array(NB * 9); this.ultP = [0, 0, 0]; } this.ultR.set(R); this.ultP[0] = P[0]; this.ultP[1] = P[1]; this.ultP[2] = P[2]; }
+  // na curva o corpo todo deita para dentro, girando em volta do chão: quanto mais rápido e fechado, mais
+  tombar(dt, v) {
+    let w = 0; if (v > 0.4) { const rumo = Math.atan2(this.vx, this.vz); if (this.rumo !== undefined) w = clamp(angDiff(this.rumo, rumo) / Math.max(dt, 0.004), -6, 6); this.rumo = rumo; } else this.rumo = undefined;
+    this.banco = damp(this.banco || 0, this.ges || this.salto ? 0 : clamp(v * w / 9.8 * 0.7, -0.2, 0.2), 6, dt); const k = this.banco; if (Math.abs(k) < 0.003) return;
+    const ax = -Math.sin(this.yaw), az = -Math.cos(this.yaw), C = Math.cos(k), S = Math.sin(k), U = 1 - C;
+    const G = [C + ax * ax * U, -az * S, ax * az * U, az * S, C, -ax * S, ax * az * U, ax * S, C + az * az * U];
+    for (let b = 0; b < NB; b++) { mulM(R, b * 9, G, 0, R, b * 9); const i = b * 3, x = P[i] - this.x, y = P[i + 1] - this.y, z = P[i + 2] - this.z; P[i] = this.x + G[0] * x + G[1] * y + G[2] * z; P[i + 1] = this.y + G[3] * x + G[4] * y + G[5] * z; P[i + 2] = this.z + G[6] * x + G[7] * y + G[8] * z; }
+  }
   get deCostas() { return !this.ultR || this.ultR[23] > 0; }
   // levanta do corpo solto com uma animação do projeto, encaixada onde ele parou
   erguerClipe(nome, o = {}) { const c = clipe(nome); if (!c || !this.solto) return 0; const q = this.solto.p, ini = o.ini || 0; amostrar(c, ini, QG, PG); const k = 23 * 4, x = QG[k], y = QG[k + 1], z = QG[k + 2], w = QG[k + 3], th = Math.atan2(2 * (x * y - z * w), 2 * (y * z + x * w)); this.yaw = Math.atan2(q[3] - q[0], q[5] - q[2]) - th; const co = Math.cos(this.yaw), si = Math.sin(this.yaw); this.x = q[0] - (co * PG[0] + si * PG[2]); this.z = q[2] - (co * PG[2] - si * PG[0]); this.solto = null; this.vx = this.vz = 0; for (const p of this.pes) { p.u = -1; this.ideal(p, p); p.yaw = this.yaw; } return this.tocar(nome, { ent: 0.45, ...o }); }
@@ -117,7 +125,7 @@ export class Corpo {
     // de mãos vazias, tronco, cabeça e braços também vêm da captura; o olhar e a torção entram por cima. Braço ocupado (bolsa, gesto) continua calculado
     if (K) { const vf = this.vx * Math.sin(this.yaw) + this.vz * Math.cos(this.yaw); this.acel = damp(this.acel || 0, clamp((vf - (this.vfA ?? vf)) / Math.max(dt, 0.004), -12, 9), 7, dt); this.vfA = vf; } const peso = K ? clamp(this.acel * 0.03, -0.16, 0.2) : 0; // inclina para a frente ao sair e segura o corpo para trás ao parar
     if (K && K.cs > 0.01) { const cs = K.cs * sat(1 - E.curva - E.manco * 0.4); for (const b of ORDEM) { if (b > 14 && b < 23) { posDoPai(b); continue; } const br = b > 4 && b < 15, h = br ? this.mao[b > 9 ? 1 : 0] : null; if (h) h.cap = b === 5 || b === 10 ? damp(h.cap ?? 1, h.a || h.mundo ? 0 : 1, 9, dt) : h.cap; const gv = K.vw || 0, giro = (1 - gv) * (b === 1 ? this.tor * 0.35 : b === 23 ? this.tor * 0.7 : b === 3 ? this.tor + this.cY * 0.45 : b === 4 ? this.tor + this.cY : this.tor); K.matriz(b, this.yaw + giro, M9, K.u); if (gv > 0) { K.matriz(b, this.yaw - K.vy, V9, K.vq); misM(M9, 0, V9, 0, gv); } if (Math.abs(peso) > 0.002) { const k = peso * (b === 1 ? 0.35 : b === 23 ? 0.7 : b === 4 ? 0.4 : 1), cy = Math.cos(this.yaw), sy = Math.sin(this.yaw), ck = Math.cos(k), sk = Math.sin(k); for (let i = 0; i < 3; i++) { const x = M9[i], y = M9[3 + i], z = M9[6 + i], l = cy * x - sy * z, f = sy * x + cy * z, y2 = ck * y - sk * f, f2 = sk * y + ck * f; M9[i] = cy * l + sy * f2; M9[3 + i] = y2; M9[6 + i] = -sy * l + cy * f2; } } misM(R, b * 9, M9, 0, cs * (h ? h.cap : 1)); posDoPai(b); } }
-    this.misturar(dt); lerJuntas(this.J);
+    this.tombar(dt, v); this.misturar(dt); lerJuntas(this.J);
     if (this.levanta) { const L2 = this.levanta; L2.t += dt; const t = sat(L2.t / L2.dur), J = this.J, D = L2.J; for (let i = 0; i < NJ; i++) { const e = smooth(i >= 9 ? 0 : i === 0 ? 0.15 : 0.28, i >= 9 ? 0.6 : i === 0 ? 0.85 : 1, t); for (let q = 0; q < 3; q++) J[i * 3 + q] = lerp(D[i * 3 + q], J[i * 3 + q], e); if (i === 5 || i === 8) J[i * 3 + 1] = lerp(J[i * 3 + 1], chao(J[i * 3], J[i * 3 + 2]) + 0.06, smooth(0.05, 0.25, t) * smooth(0.65, 0.4, t)); } ajustar(J, 10); deJuntas(J); if (t >= 1) this.levanta = null; }
   }
 }
