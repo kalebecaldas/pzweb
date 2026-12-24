@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teste de sons e efeitos</title><link rel="icon" href="data:,">
+<style>
+body{margin:0;background:#111;color:#e4dfd2;font:14px/1.4 Bahnschrift,Segoe UI,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100vw;height:100vh}
+#p{position:fixed;left:0;top:0;bottom:0;width:280px;overflow:auto;background:#12130fe6;padding:12px;box-sizing:border-box}
+h1{font-size:18px;margin:0 0 4px}h2{font-size:14px;margin:14px 0 4px;color:#d98a5e}p{margin:0 0 6px;opacity:.8}
+button{font:inherit;color:inherit;background:#2b2d26;border:1px solid #4a4c42;border-radius:4px;padding:4px 8px;margin:2px;cursor:pointer}button:hover{background:#3d4036}
+label{display:block;margin:4px 0}input{width:100%}#log{white-space:pre-wrap;font-size:12px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script></head>
+<body><canvas id="tela"></canvas><div id="p"><h1>Sons e efeitos</h1><p>Clique num botão. O primeiro clique liga o som.</p><div id="b"></div><div id="log">Carregando...</div></div>
+<script type="module" src="src/teste_sons_efeitos.js"></script></body></html>

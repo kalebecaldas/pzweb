@@ -1,0 +1,17 @@
+{
+ "v": 9,
+ "fazendo": "",
+ "estado": "Dá para jogar: jogador, itens, armas, mochila, portas e zumbis ligados na cidade.",
+ "falta": "um andar próprio para os zumbis; fome, sede e sono",
+ "feito": [
+  "Texturas",
+  "Luz, céu e acabamento de imagem (código escrito)",
+  "Motor gráfico",
+  "Bairro com 53 prédios e interiores",
+  "Corpos e animações",
+  "Itens, armas e sons (código)",
+  "Jogador (código)",
+  "Seus bonecos e suas 225 animações no jogo web",
+  "Irvington real: 92 prédios e 16 ruas, no tamanho certo"
+ ]
+}

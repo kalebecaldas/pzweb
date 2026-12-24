@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "jogo", "runtimeExecutable": "python", "runtimeArgs": ["ferramentas/servidor.py", "5173"], "port": 5173 }
+  ]
+}

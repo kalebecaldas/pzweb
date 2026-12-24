@@ -1,0 +1,23 @@
+# segredos
+.env*
+*.pem
+*.key
+*credentials*
+.claude/settings.local.json
+# brutos e cópias: ficam fora do Git
+*.zip
+*.fbx
+*.blend*
+*.bak
+Backup*/
+# temporários
+*.log
+*.tmp
+*.novo
+*_nova.js
+scratch_*.html
+__pycache__/
+Thumbs.db
+desktop.ini
+.DS_Store
+._*
