@@ -74,6 +74,11 @@ Pedido do Kalebe: "como vamos melhorar a movimentacao do boneco? quero deixar ma
 - `ferramentas/ler_fbx.py` lê FBX 7.x sem Blender e devolve os giros no formato de `gestos.bin`; `medir_fbx.py` mede. Conferido com pistol walk, walk forward e sprint, que deram as velocidades da lista do pacote. Falta escrever a parte que acrescenta clipes ao `gestos.bin`. Zombie Woman e Zombie Police são FBX 6100 e não abrem nele.
 - Falta baixar no Mixamo, sem arma: andar, trote, corrida, começar, parar, virar, de lado, para trás, agachado parado e andando. Depois ligar em `src/passada.js` com o corpo inteiro quando as mãos estão vazias.
 
+## Corpo a corpo em dupla (branch `combate-sincronizado`, falta o Kalebe aprovar)
+`src/golpes.js`: H empurra, pisa em zumbi caído ou abate agachado por trás; J chuta. Com arma na mão, H é coronhada (não testada na tela). Poses calculadas; o chute usa o clipe de arrombar. Para trocar por captura, crie o par `Golpe_<Empurrao|Chute|Pisao|Abate|Coronhada>_Player` e `_Zumbi` (`python ferramentas/acrescentar_fbx.py --local NOME=arquivo.fbx`, vai para `recursos/local/`, fora do Git; os clipes precisam estar no esqueleto do Mixamo).
+Duas regras mudaram e precisam do ok dele: pisão e abate matam sem tiro (acertam a cabeça); agachado, o zumbi só sente a 0,8 m (em pé continua 1,8).
+`?velreal` no endereço: andar 1,4, trote 3,2, corrida 6,0. Sem isso continuam 2, 5 e 7.
+
 ## Pela metade
 Nenhum arquivo ficou pela metade.
 

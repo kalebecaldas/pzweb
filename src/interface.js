@@ -25,6 +25,7 @@ export const COMANDOS = [
   ['Câmera', [['Botão do meio', 'Arrastar gira'], ['← →', 'Giram'], ['Z', 'Gira 90 graus'], ['Rodinha', 'Aproxima e afasta']]],
   ['Mãos e itens', [['E', 'Pegar, abrir e fechar'], ['Segurar E', 'Puxa a mochila para o lado'], ['Q', 'Guardar o que está na mão'], ['G', 'Largar o que está na mão'], ['V', 'Vestir o coldre'], ['B', 'Tirar a mochila'], ['Tab', 'Mochila, habilidades e saúde'], ['Botão direito', 'Sem arma na mão, ações do item']]],
   ['Armas', [['Botão esquerdo', 'Sacar, levantar a arma e atirar'], ['1', 'Pistola'], ['2', 'Rifle'], ['3', 'Trocar o rifle da frente com o das costas'], ['R', 'Trocar o carregador'], ['T', 'Conferir o carregador'], ['X', 'Pistola com uma ou duas mãos']]],
+  ['Corpo a corpo', [['H', 'Empurrar; pisar em zumbi caído; agachado por trás, abater'], ['J', 'Chutar'], ['Clique', 'Sem nenhuma arma, o mesmo que H']]],
   ['Agarrão', [['E várias vezes', 'Soltar-se do zumbi'], ['E', 'Chutar quem pegou seu pé']]],
   ['Outros', [['F', 'Lanterna'], ['M', 'Mapa, se tiver um'], ['Esc', 'Pausa']]],
 ];

@@ -85,6 +85,7 @@ export class Jogo {
   // --- a cada quadro ---
   atualizar(dt) {
     const j = this.jog, E = this.entrada, M = this.M; E.atualizar(dt);
+    if (this.paradinha > 0) { this.paradinha -= dt; dt *= 0.12; } // impacto de golpe
     if (this.rodando) {
       this.seguro('zumbis', () => this.zumbis.empurrar(j, dt)); j.atualizar(dt, E); this.portas.atualizar(dt); this.seguro('zumbis', () => this.zumbis.atualizar(dt)); this.soltos.atualizar(dt, j.x, j.z);
       const a = this.alvoE = this.ui.inv || this.cena ? null : j.acharAlvo(E); if (a) a.y = a.t === 'porta' ? j.c.y + 1.3 : a.o.y + 0.22;

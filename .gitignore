@@ -21,3 +21,5 @@ Thumbs.db
 desktop.ini
 .DS_Store
 ._*
+# animações só deste computador (estudo): nunca vão para o GitHub
+recursos/local/

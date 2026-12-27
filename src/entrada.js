@@ -42,6 +42,7 @@ export class Entrada {
     if (k === 'KeyF') return this.lanterna(j);
     if (k === 'KeyX') { j.umaMao = !j.umaMao; return; }
     if (j.salto || j.acao) return;
+    if (k === 'KeyH') return j.golpear(); if (k === 'KeyJ') return j.golpear('chute');
     ({ KeyQ: () => j.guardarMao(), KeyG: () => j.largar(), KeyB: () => j.tirarMochila(), KeyV: () => j.vestirColdre(), Digit1: () => j.sacar(1), Digit2: () => j.sacar(2), Digit3: () => j.trocarLonga(), KeyR: () => j.recarregar(), KeyT: () => j.conferir() })[k]?.();
   }
   subiu(e) { this.t.delete(e.code); if (e.code === 'KeyE') { const t = this.tE; this.tE = -1; if (t >= 0 && this.J.rodando && !this.J.cena) this.J.jog.usar(this.J.alvoE); } }

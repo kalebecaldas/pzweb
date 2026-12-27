@@ -1,11 +1,16 @@
 """Acrescenta clipes FBX do Mixamo ao recursos/gestos.bin, no lugar (sem o deslocamento da raiz). Os clipes que já existem ficam iguais.
-Uso: python ferramentas/acrescentar_fbx.py NOME=arquivo.fbx ..."""
+Uso: python ferramentas/acrescentar_fbx.py NOME=arquivo.fbx ...
+Com --local grava em recursos/local/gestos.bin, que fica fora do Git e substitui clipes de mesmo nome."""
 import json, os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ler_fbx import clipe
 P = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'recursos', 'gestos.bin')
 b = open(P, 'rb').read(); n = struct.unpack('<I', b[:4])[0]; cab = json.loads(b[4:4 + n]); dados = bytearray(b[4 + n:])
-for a in sys.argv[1:]:
+args = [a for a in sys.argv[1:] if a != '--local']
+if '--local' in sys.argv:
+    fps = cab['fps']; P = os.path.join(os.path.dirname(P), 'local', 'gestos.bin'); os.makedirs(os.path.dirname(P), exist_ok=True); cab, dados = {'fps': fps, 'clips': []}, bytearray()
+    if os.path.exists(P): b = open(P, 'rb').read(); n = struct.unpack('<I', b[:4])[0]; cab = json.loads(b[4:4 + n]); dados = bytearray(b[4 + n:])
+for a in args:
     nome, arq = a.split('=', 1)
     if any(c['n'] == nome for c in cab['clips']): print('já existe:', nome); continue
     dur, Q, _ = clipe(arq, cab['fps']); u = len(Q) - 1; o = len(dados); dx, dz = [Q[-1][0][i] - Q[0][0][i] for i in (0, 2)]
