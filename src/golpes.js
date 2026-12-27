@@ -1,7 +1,7 @@
 // Golpes em dupla (corpo a corpo). Uma linha do tempo só move os dois corpos: primeiro o jogador é encaixado
 // na distância e no ângulo certos, e a reação do zumbi começa no mesmo quadro do contato.
 // Se existir o par de clipes Golpe_<Nome>_Player / _Zumbi (ex.: em recursos/local/), ele substitui a pose calculada.
-import { temClipe } from './gestos.js'; import { def } from './itens.js'; import { angDiff, lerp, smooth, sat, hyp, rnd, PI } from './util.js';
+import { temClipe } from './gestos.js'; import { def } from './itens.js'; import { angDiff, moveAng, lerp, smooth, sat, hyp, rnd, PI } from './util.js';
 
 // dur e contato em segundos; dist = distância entre os dois no encaixe; folego = custo
 export const GOLPES = {
@@ -44,14 +44,29 @@ export class Golpe {
       if (!chao) { k.est = 'golpe'; for (const h of c.mao) h.a = null; if (c.ges) c.parar(0.15); k.yaw0 = k.yaw; k.yaw1 = nome === 'Abate' ? yaw : yaw + PI; }
     }
     this.para = { x: ax, z: az, yaw };
-    this.encaixe = nome === 'Pisao' ? 0.38 : ENCAIXE; // no pisão dá um passo até a cabeça, que pode estar mais longe
-    if (nome === 'Pisao' && k) k.t = Math.max(k.t, 1.5); // não levanta no meio
+    if (nome === 'Pisao' && k) k.t = Math.max(k.t, 2.5); // não levanta no meio
+    this.chegando = 0; this.v = 0;
+    if (hyp(ax - j.x, az - j.z) <= 0.1) this.comecar();
+  }
+  // vai até o ponto andando, com as pernas de verdade; só então o golpe começa (nada de deslizar)
+  chegar(dt) {
+    const J = this.J, j = J.jog, c = j.c, p = this.para, dx = p.x - j.x, dz = p.z - j.z, d = hyp(dx, dz); this.chegando += dt;
+    const max = this.nome === 'Abate' ? 1.1 : 2.3; this.v = Math.min(max, this.v + 9 * dt, Math.max(0.7, d * 7));
+    const passo = Math.min(d, this.v * dt), q = { x: j.x + (dx / (d || 1)) * passo, z: j.z + (dz / (d || 1)) * passo }; J.resolver(q, 0.24, c.y);
+    j.vx = (q.x - j.x) / Math.max(dt, 1e-4); j.vz = (q.z - j.z) / Math.max(dt, 1e-4); j.v = hyp(j.vx, j.vz); j.x = q.x; j.z = q.z; j.yaw = moveAng(j.yaw, p.yaw, 10 * dt);
+    const A = c.alvo; A.inc = A.incL = A.tor = A.cY = A.cP = 0; A.aga = this.nome === 'Abate' ? 0.42 : 0; for (const h of c.mao) { h.a = null; h.d = null; h.mundo = null; h.cur = 0.35; h.vel = 9; }
+    if (this.k && this.k.est === 'golpe') this.k.yaw = moveAng(this.k.yaw, this.k.yaw1, 6 * dt);
+    if (d - passo < 0.06 || this.chegando > 1.3) this.comecar();
+  }
+  comecar() {
+    const J = this.J, j = J.jog, k = this.k, nome = this.nome; this.comecou = true; j.v = j.vx = j.vz = 0;
+    this.de = { x: j.x, z: j.z, yaw: j.yaw }; if (k && k.est === 'golpe') k.yaw0 = k.yaw;
     this.clipes = !!k && temClipe(`Golpe_${nome}_Player`) && temClipe(`Golpe_${nome}_Zumbi`);
     if (this.clipes) {
       this.dur = j.c.tocar(`Golpe_${nome}_Player`, { ent: ENCAIXE, segura: true, ancora: this.para });
       k.c.tocar(`Golpe_${nome}_Zumbi`, { ent: ENCAIXE, segura: true, ancora: { x: k.x, z: k.z, yaw: k.yaw1 ?? k.yaw } });
     } else {
-      this.dur = G.dur / this.vel;
+      this.dur = this.G.dur / this.vel;
       // o chute é captura de verdade (a mesma de arrombar porta), só mais rápida
       if (nome === 'Chute') j.c.tocar('Arrombar_ChuteDeNovo', { raiz: false, ini: 0.25, vel: 1.2 * this.vel, ent: 0.12 });
     }
@@ -59,8 +74,9 @@ export class Golpe {
   }
   get contato() { return this.clipes ? this.dur * this.G.contato / this.G.dur : this.G.contato / this.vel; }
   atualizar(dt) {
+    if (!this.comecou) return this.chegar(dt);
     const J = this.J, j = J.jog, c = j.c, k = this.k, nome = this.nome; this.t += dt;
-    const e = smooth(0, this.encaixe, this.t), u = sat(this.t / this.dur), tc = this.contato;
+    const e = smooth(0, ENCAIXE, this.t), u = sat(this.t / this.dur), tc = this.contato;
     j.x = lerp(this.de.x, this.para.x, e); j.z = lerp(this.de.z, this.para.z, e); j.yaw = this.de.yaw + angDiff(this.de.yaw, this.para.yaw) * e;
     if (k && k.est === 'golpe') k.yaw = k.yaw0 + angDiff(k.yaw0, k.yaw1) * e;
     if (!this.clipes) this.pose(u, tc);

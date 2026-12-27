@@ -77,6 +77,7 @@ Pedido do Kalebe: "como vamos melhorar a movimentacao do boneco? quero deixar ma
 ## Corpo a corpo em dupla (branch `combate-sincronizado`, falta o Kalebe aprovar)
 `src/golpes.js`: H empurra, pisa em zumbi caído ou abate agachado por trás; J chuta. Com arma na mão, H é coronhada (não testada na tela). Poses calculadas; o chute usa o clipe de arrombar. Para trocar por captura, crie o par `Golpe_<Empurrao|Chute|Pisao|Abate|Coronhada>_Player` e `_Zumbi` (`python ferramentas/acrescentar_fbx.py --local NOME=arquivo.fbx`, vai para `recursos/local/`, fora do Git; os clipes precisam estar no esqueleto do Mixamo).
 Duas regras mudaram e precisam do ok dele: pisão e abate matam sem tiro (acertam a cabeça); agachado, o zumbi só sente a 0,8 m (em pé continua 1,8).
+Antes de cada golpe o boneco anda até o ponto (não desliza). O rifle agora atira em rajada segurando o botão (cadência 0,1 s; antes 0,13 e um tiro por clique): falta o ok dele.
 `?velreal` no endereço: andar 1,4, trote 3,2, corrida 6,0. Sem isso continuam 2, 5 e 7.
 
 ## Pela metade

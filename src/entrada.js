@@ -10,9 +10,9 @@ export class Entrada {
     this.J = J; this.t = new Set(); this.mx = this.mz = 0; this.firme = false; this.px = innerWidth / 2; this.py = innerHeight / 2; this.alvo = { x: 0, y: 0, z: 1 };
     this.tE = -1; this.meio = false; this.raio = new THREE.Raycaster(); this.v2 = new THREE.Vector2();
     addEventListener('keydown', e => this.desceu(e)); addEventListener('keyup', e => this.subiu(e));
-    addEventListener('blur', () => { this.t.clear(); this.tE = -1; this.meio = false; });
+    addEventListener('blur', () => { this.t.clear(); this.gatilho = false; this.tE = -1; this.meio = false; });
     addEventListener('pointermove', e => { if (this.meio) J.giro -= e.movementX * N.camera.arrastar * GR; this.px = e.clientX; this.py = e.clientY; });
-    addEventListener('pointerup', e => { if (e.button === 1) this.meio = false; });
+    addEventListener('pointerup', e => { if (e.button === 1) this.meio = false; if (e.button === 0) this.gatilho = false; });
     tela.addEventListener('pointerdown', e => this.clicou(e)); tela.addEventListener('mousedown', e => { if (e.button === 1) e.preventDefault(); });
     addEventListener('contextmenu', e => e.preventDefault());
     tela.addEventListener('wheel', e => { e.preventDefault(); J.zoom(Math.sign(e.deltaY)); }, { passive: false });
@@ -67,7 +67,7 @@ export class Entrada {
     if (this.menuAberto && e.button === 0) return; // este clique só fechou o menu
     if (!ui.mapaEl.hidden) return;
     this.mirar();
-    if (e.button === 0 && !ui.inv) j.clique();
+    if (e.button === 0 && !ui.inv) { const erguida = j.levantada; j.clique(); this.gatilho = erguida; }
     else if (e.button === 2) { if (!ehArma(j.mao)) J.menuMundo(e.clientX, e.clientY); else if (j.levantada) j.baixar(); else j.clique(); }
   }
 
